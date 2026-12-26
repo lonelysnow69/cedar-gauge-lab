@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>绢刃 · 谁赢了第 42 刻？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101427;color:#fff2d8;font:16px/1.58 "Microsoft YaHei",system-ui,sans-serif}main{width:min(970px,94%);margin:30px auto 55px}small{letter-spacing:.14em;color:#93e1d3}h1{font-size:clamp(24px,4vw,38px);line-height:1.23;margin:.3em 0}p{margin:.4em 0 .8em;color:#d5d6e7}em{color:#ffd878;font-style:normal}section{background:#1c233d;border:1px solid #424c69;border-radius:12px;padding:clamp(12px,2.5vw,26px);margin-top:16px}.knobs,.answer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.knobs>div{min-width:0}input{accent-color:#ffd878;width:100%;margin:14px 0}output{font:700 22px monospace;color:#ffd878;float:right}button{color:#fff0cf;font:inherit;background:#242e4c;border:1px solid #62718c;border-radius:6px;margin:3px 4px 3px 0;padding:6px 12px;cursor:pointer}button:disabled{opacity:.45;cursor:default}button:hover,button:focus{background:#485772}button[aria-pressed=true]{color:#141b2f;background:#ffd878;border-color:#ffd878}.answer{border-top:1px solid #4b516b;padding-top:16px;margin-top:12px}.answer b{display:block;font-size:clamp(18px,3vw,27px);line-height:1.32}svg{width:100%;display:block;margin:10px 0}svg text{fill:#fff4d9;font-size:15px;paint-order:stroke;stroke:#111830;stroke-width:3px}svg .tiny{font:14px monospace;fill:#abc2d4}#explain{color:#fff0cf;margin:15px 0 0}details{margin:20px 3px}summary{cursor:pointer;color:#9de4d2}a{color:#9de4d2}strong{color:#ffb598}footer{color:#a1adc2;font-size:13px}@media(max-width:610px){.knobs{grid-template-columns:1fr;gap:0}.answer{gap:6px;font-size:13px}button{font-size:14px;padding:6px 9px}body{font-size:15px}main{margin-top:16px}section{padding:13px}svg{min-width:485px}.plot{overflow-x:auto}output{font-size:18px}}
+</style></head>
+<body><main>
+<small>SILKSPAN　 /　 01　·　ROLLBACK LAB</small>
+<h1>绢刃 · 谁赢了第 42 刻？</h1>
+<p>红鹮与青鸢各剩 10 点生命。双方的攻击同时到期。你可以改变红鹮按下 F 换位的时间，以及这条输入传来的延迟。先试试从<em>时钟 47</em>走到<em>时钟 48</em>。</p>
+<section>
+<div class="knobs">
+<div><label for="f">按 F 换位 <output id="fv"></output></label><input type="range" min="37" max="46" value="42" id="f"></div>
+<div><label for="d">输入延迟 <output id="dv"></output></label><input type="range" min="0" max="12" value="6" id="d"></div>
+<div><label for="w">观察时钟 <output id="wv"></output></label><input type="range" min="42" max="54" value="47" id="w"></div></div>
+<div id="picks"><button data-v="40">早两刻</button><button data-v="41">擦边</button><button data-v="42">同刻换位</button><button data-v="43">晚一刻</button><button id="before">送达前</button><button id="after">送达后</button><button id="reset">还原</button></div>
+<div class="plot"><svg viewBox="0 0 850 221" role="img" aria-labelledby="chartName">
+<title id="chartName">按已收到输入重算的第 42 刻攻击与受击范围</title>
+<rect width="850" height="221" rx="7" fill="#111830"/>
+<g id="grid"></g>
+<path d="M130 90 H806 M130 168 H806" stroke="#48536b"/>
+<text x="18" y="30">第 42 刻</text><text x="18" y="95">纸鸢回斩</text><text x="18" y="173">青鸢本刀</text>
+<g id="redBody"><rect x="-33" width="66" y="124" height="58" fill="#fa745b" opacity=".24" stroke="#ff8564"/><path d="M0 125 l12 12 -12 12 -12 -12 Z" fill="#ff8564"/><text text-anchor="middle" y="116" id="redLabel"></text></g>
+<g id="jadeBody"><rect x="-33" width="66" y="53" height="54" fill="#43d1be" opacity=".24" stroke="#7df5df"/><path d="M0 52 l12 12 -12 12 -12 -12 Z" fill="#54dfc7"/><text text-anchor="middle" y="44">青鸢 290</text></g>
+<g id="kite"><path d="M0 73 V100 M0 90 H210 l-10 -5 m10 5 l-10 5" stroke="#ffd878" stroke-width="4" fill="none"/><text y="71" id="kiteLabel"></text></g>
+<path d="M670 168 H460 l10 -5 m-10 5 l10 5" stroke="#7ce6d2" stroke-width="4" fill="none"/><text x="594" y="155">青鸢向左 70</text>
+</svg></div>
+<div class="answer" aria-live="polite"><div>已知输入截至<b id="known"></b></div><div>当前推演<b id="view"></b></div><div>输入齐全时<b id="truth"></b></div></div>
+<p id="explain"></p><p id="detail"></p>
+</section>
+<details open><summary>手算边界</summary>
+<p>每秒 60 刻。第 6 刻，红鹮在 x=140 留下纸鸢，36 刻后它会向右攻击。第 18 刻起红鹮每刻右行 3。第 37 刻青鸢在 x=290 起手，本刀在第 42 刻向左攻击。双方刀长 70，身体各有 11 的半宽，两端算命中。红鹮在换位当刻不再走动。</p>
+<p>F41 时纸鸢落到 140 + 3 × (41 − 18) = 209，刀尖到达 279，恰好碰到青鸢左缘。试一下 F40。若到第 42 刻仍没收到换位，系统暂时沿用向右，红鹮会走到 215，落入青鸢攻击范围。收到迟到输入后要退回换位前重算，临时判负也可撤回。</p>
+</details>
+<footer>本页只复算一场对决在第 42 刻的判定。图中位置固定在接触瞬间，时钟控制可见输入。完整 Unity 工程另有三关、本地双人及回放接手。无联网、存储或外部资源。</footer>
+</main>
+<script>
+function outcome(shift,lag,wall){
+  const known=wall-lag;
+  const swapped=shift<=42&&known>=shift;
+  const red=swapped?140:215, kite=swapped?140+(shift-18)*3:140;
+  const result=kite+70>=279?1:red+11>=220?2:0;
+  return {known,red,kite,result,swapped};
+}
+const el=id=>document.getElementById(id),[f,d,w]=['f','d','w'].map(el);
+const position=x=>130+(x-110)*3;
+el('grid').innerHTML=Array.from({length:12},(_,i)=>{const n=110+20*i,x=position(n);return '<path d="M'+x+' 15v171" stroke="#293452"/><text class="tiny" x="'+x+'" y="207" text-anchor="middle">'+n+'</text>'}).join('');
+function render(){
+  const shift=+f.value,lag=+d.value,wall=+w.value;
+  const v=outcome(shift,lag,wall),a=outcome(shift,0,wall);
+  const move=(id,x)=>el(id).setAttribute('transform','translate('+position(x)+' 0)');
+  move('redBody',v.red);move('jadeBody',290);move('kite',v.kite);
+  el('redLabel').textContent='红鹮 '+v.red;el('kiteLabel').textContent='纸鸢 '+v.kite+' → '+(v.kite+70);
+  const winner=['双方未中','红鹮胜','青鸢胜'],color=['#ffd878','#ff977a','#70dfc7'];
+  for(const [k,x] of [['view',v],['truth',a]]){el(k).textContent=winner[x.result];el(k).style.color=color[x.result]}
+  el('known').textContent='第 '+v.known+' 刻';
+  el('fv').textContent=shift;el('dv').textContent=lag+' 刻';el('wv').textContent=wall;
+  const arrival=shift+lag;
+  el('explain').textContent=shift>42?'换位晚于接触，红鹮已被本刀击中。':v.swapped?'时钟 '+arrival+' 收到换位。红鹮回到 140，纸鸢刀尖'+(v.kite+70<279?'够不到青鸢。':v.kite+70===279?'刚好擦到左缘。':'越过青鸢左缘 '+(v.kite+70-279)+'。'):'还差 '+(arrival-wall)+' 刻，F 输入才会到达。当前的倒地只是一项预测。';
+  el('detail').textContent='红鹮身体 '+(v.red-11)+'–'+(v.red+11)+'　·　青鸢身体 279–301　·　纸鸢触及 '+(v.kite+70);
+  document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===shift)));
+  el('before').disabled=arrival<=42||arrival>55;el('after').disabled=arrival<42||arrival>54;
+}
+for(const c of [f,d,w])c.oninput=render;
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{f.value=b.dataset.v;w.value=54;render()});
+el('before').onclick=()=>{w.value=+f.value+ +d.value-1;render()};
+el('after').onclick=()=>{w.value=+f.value+ +d.value;render()};
+el('reset').onclick=()=>{f.value=42;d.value=6;w.value=47;render()};
+render();
+</script></body></html>
