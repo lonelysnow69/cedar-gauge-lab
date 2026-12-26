@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>苇城 · 白鹭河的第 56 刻</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#153c3c;--pine:#14685e;--sea:#4c9089;--red:#bb452d;--line:#cfbe97;--sheet:#fbf4df;--gold:#bd8746}
+body{margin:0;background:#eee4cd;color:var(--ink);font:15px/1.65 "Microsoft YaHei",system-ui,sans-serif}
+main{max-width:1080px;margin:28px auto;padding:clamp(16px,4vw,44px);background:var(--sheet);border:1px solid var(--line);box-shadow:0 20px 48px #3925000d}
+header,nav,.bar,.line,.values{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.bar,.line{justify-content:space-between}
+header{font:600 12px/1.2 Consolas,monospace;letter-spacing:.15em;border-bottom:1px solid var(--line);padding-bottom:18px}
+header span{display:flex;align-items:center;gap:12px}
+header b{background:var(--red);color:#fff6df;display:grid;place-items:center;width:35px;height:35px;font:24px serif;outline:1px solid var(--red);outline-offset:2px}
+h1,h2,p,figure{margin:0}h1{font:700 clamp(32px,5vw,58px)/1.25 "STSong","SimSun",serif;letter-spacing:.03em;margin:26px 0 8px}
+em{color:var(--red);font-style:normal}header small,.minor,figcaption{font-size:13px;letter-spacing:0;color:#53675d}
+.sheet{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(15px,3vw,36px);margin:27px 0}
+figure{position:relative}svg{display:block;width:100%;height:auto}
+figcaption{margin-top:9px}section{min-width:0}
+nav{margin-bottom:14px}button,input{font:inherit;accent-color:var(--red)}
+button{padding:8px 15px;color:var(--ink);background:#f3e6c8;border:1px solid #c2b18a;cursor:pointer;border-radius:3px;font-weight:600}
+button:hover{background:#ead2a8}button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fcf3dd}
+:focus-visible{outline:3px solid #087b94;outline-offset:3px}
+output{font:700 34px/1.2 Consolas,monospace;color:var(--red)}
+#rail{display:flex;width:100%;height:12px;overflow:hidden;background:#e0cfaa;border-radius:2px;margin-top:21px;cursor:crosshair}
+#when{margin:6px 0 0;width:100%;cursor:pointer}
+.bar{font:13px Consolas,monospace;color:#526659}
+#choice{font-size:14px}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 0}
+.quick button{flex:1;white-space:nowrap;padding:8px 10px;font-size:14px}
+#answer{min-height:7em;margin-top:15px;border-top:1px solid var(--line);padding-top:14px}
+.values{display:grid;grid-template-columns:repeat(4,1fr);background:#163d3c;color:#fdf3d8;padding:19px 25px;gap:16px}
+.values span{font-size:13px;color:#e8d29d}.values b{display:block;font:normal clamp(26px,4vw,37px)/1.3 Consolas,monospace}
+h2{font:700 24px 'SimSun',serif;margin:30px 0 16px}
+.divide{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+article{padding:16px 20px;background:#f2e7ce;border-top:3px solid var(--pine)}
+article+article{border-color:var(--red)}
+article strong{font:700 17px/1.5 Consolas,monospace}
+article p{margin-top:9px}#details{margin:10px 0 0;color:#435d55}
+footer{margin-top:26px;border-top:1px solid var(--line);padding-top:15px}
+@media(max-width:770px){main{margin:0 auto}.sheet,.divide{grid-template-columns:1fr}.sheet{margin:17px 0}.values{grid-template-columns:1fr 1fr}#answer{min-height:0}header small{display:none}}
+</style>
+<main>
+<header><span><b>苇</b> REEDWARD　/　01</span><small>白鹭河 · 第一波 · 开闸时机实验</small></header>
+<h1>开闸慢<em>一刻</em>，漏几艘船？</h1>
+<p>七艘船，三座塔，两处闸口。把同一个变向指令从第 56 刻移到第 57 刻，看看鸣炮会打到哪里。</p>
+<div class="sheet">
+<figure>
+<svg role="img" aria-label="白鹭河西闸分流示意，七艘船按渡过西闸的先后分入北道与南道" viewBox="0 0 560 300">
+<defs>
+<linearGradient id="haze" x2="0" y2="1"><stop stop-color="#f3ddbb"/><stop offset="1" stop-color="#faf2da"/></linearGradient>
+<g id="dart"><path d="M-14 2 H13 L6 8 H-8 Z" fill="#743c32" stroke="#173b3a" stroke-width="1.6"/><path d="M-2 2V-13L10 -1H-2" fill="#ce4e32" stroke="#173b3a" stroke-width="1.6"/><path d="M-5 0H-12L-5 -10Z" fill="#fae5b4"/></g>
+<path id="canal" d="M-10 157 H104C151 157 139 87 198 87H376C430 87 429 157 481 157H574 M104 157 C151 157 139 222 198 222H376C430 222 429 157 481 157"/>
+</defs>
+<rect width="560" height="300" fill="url(#haze)"/>
+<circle cx="434" cy="72" r="50" fill="#ed784f"/>
+<path d="M0 113L77 41L99 64L132 32L191 65L229 43L287 87L335 48L417 100L509 22L560 49V143H0Z" fill="#a5b29d"/>
+<path d="M0 81L55 31L167 139L328 64L375 86L557 44V201H0Z" fill="#678b79" opacity=".35"/>
+<path d="M0 160L126 79L206 146L422 90L560 126V300H0Z" fill="#e4debc"/>
+<path d="M22 99H119 M364 45H473 M343 51H434 M430 68H508" stroke="#fff0d4" stroke-width="3" opacity=".7"/>
+<use href="#canal" fill="none" stroke="#356b62" stroke-width="55"/>
+<use href="#canal" fill="none" stroke="#fff0c6" stroke-width="51"/>
+<use href="#canal" fill="none" stroke="#458681" stroke-width="44"/>
+<use href="#canal" fill="none" stroke="#fff2d4" stroke-width="1.2" stroke-dasharray="5 20"/>
+<circle cx="104" cy="157" r="24" fill="#153c3c" stroke="#fbf4df" stroke-width="2"/>
+<text x="104" y="164" text-anchor="middle" font-size="20" fill="#fbf4df">Q</text>
+<g id="boats"></g>
+<g fill="#153c3c" font-size="17" font-weight="600">
+<text id="north" x="207" y="134"></text><text id="south" x="207" y="189"></text>
+<text x="78" y="206">西闸</text><text x="459" y="204">往东闸</text></g>
+<path d="M0 300L62 255L39 296L88 248L73 300 M433 300L408 253L452 291L477 263L490 299L503 231L510 275L543 245L524 300Z" fill="#285f53"/>
+<g fill="none" stroke="#183e40" stroke-width="2.5"><path d="M77 22Q86 21 91 28Q96 19 105 19 M101 33Q109 31 115 38Q121 29 128 30"/></g>
+</svg>
+<figcaption>西闸分流示意。船按经过西闸的顺序分组，图中位置不代表实时进度。两闸初始向北。</figcaption>
+</figure>
+<section aria-label="预约开闸">
+<nav><button id="q" aria-pressed="true">Q　西闸</button><button id="e" aria-pressed="false">E　东闸</button></nav>
+<div class="line"><label for="when" id="choice">开闸时刻</label><output id="number" for="when">056</output></div>
+<div id="rail" aria-hidden="true"></div>
+<input type="range" id="when" value="56" min="1" max="624" step="1">
+<div class="bar"><span>001</span><span>绿 7 点　金 5 点　红 4 点</span><span>624</span></div>
+<div class="quick"><button id="before">前一刻</button><button id="first">Q 56</button><button id="late">Q 57</button><button id="after">后一刻</button></div>
+<p id="answer"></p>
+</section>
+</div>
+<div class="values" aria-live="polite">
+<div><span>剩余堤防</span><b id="hp"></b></div>
+<div><span>漏过船数</span><b id="exit"></b></div>
+<div><span>空炮 / 全部炮击</span><b id="shots"></b></div>
+<div><span>结束刻</span><b id="end"></b></div>
+</div>
+<p id="details" class="minor"></p>
+<h2>同一座炮楼，两种结局</h2>
+<div class="divide">
+<article><strong>Q 56　·　一次击沉两船</strong><p>领船刚到岔口便转入南道。鸣炮在第 359 刻瞄准后方的船，389 刻落在 (994,439)。快艇中心在 (1041,422)，离落点约 50，仍在 63 的溅射半径内。</p></article>
+<article><strong>Q 57　·　快艇先到终点</strong><p>领船走北道，泥阵拖慢了它，弩塔转火。鸣炮改在第 362 刻瞄准快艇。快艇 390 刻过线，炮弹 392 刻才落在 (1044,422)。后面还有两发落空。</p></article>
+</div>
+<footer class="minor">局部演示 · 取自原创 Unity 工程首波实跑。J 鸣炮、H 鸢弩、C 泥阵，均为一级，余 4 金。只改一条预约，战中不再下令。页面将相邻相同的结果合并，切换闸口或拖动滑块可查 2 × 624 组结果。游戏每秒 30 刻。此页可离线使用，不含完整游戏。</footer>
+</main>
+<script>
+'use strict';
+const data=[[[1,624,7,7,0,0,4,0,211,64],[57,624,4,4,3,1,4,3,164,63],[104,624,4,4,3,2,4,3,156,60],[151,624,5,5,2,3,3,1,201,58],[198,624,5,5,2,4,3,1,201,58],[223,624,5,5,2,5,3,1,201,58],[292,597,5,5,2,6,2,1,201,58],[339,627,5,5,2,7,2,1,201,56]],[[1,655,4,4,3,7,4,1,198,50],[307,655,4,4,3,7,4,2,200,53],[333,655,4,4,3,7,4,2,200,54],[335,655,4,4,3,7,4,2,200,56],[337,655,5,5,2,7,4,2,201,57],[338,655,5,5,2,7,3,1,201,55],[568,657,5,5,2,7,3,1,201,56],[570,627,5,5,2,7,2,1,201,56]]];
+function lookup(g,t) {
+  const a=data[g];
+  let i=a.length-1;
+  while(i>0 && a[i][0]>t) i--;
+  return [...a[i],i+1===a.length?624:a[i+1][0]-1];
+}
+function result(g,t) {
+  const [start,end,hp,sunk,lost,north,total,empty,damage,events,stop]=lookup(g,t);
+  return {start,end,hp,sunk,lost,north,total,empty,damage,events,stop};
+}
+const el=id=>document.getElementById(id);
+const put=(id,value)=>{el(id).textContent=value};
+let gate=0;
+function update(g,t){
+    gate=g;
+    t=Math.min(624,Math.max(1,Math.round(t)));
+    el('when').value=t;
+    const a=result(gate,t);
+    el('q').setAttribute('aria-pressed',String(g===0));
+    el('e').setAttribute('aria-pressed',String(g===1));
+    put('number',String(t).padStart(3,'0'));
+    put('north','北道  '+a.north+' 艘');
+    put('south','南道  '+(7-a.north)+' 艘');
+    put('hp',a.hp+' / 7');put('exit',a.lost);put('shots',a.empty+' / '+a.total);put('end',a.end);
+    put('details','击沉 '+a.sunk+' 艘　·　实际伤害 '+a.damage+'　·　记录事件 '+a.events+'　·　这组统计在第 '+a.start+(a.stop===a.start?'':' 至 '+a.stop)+' 刻下令时相同。');
+    put('answer',g===1?'只动东闸，七艘船都会经过西闸北道。即使西段路线不变，东段的走法依然影响鸣炮的命中。试试 336 和 337。':
+       t<=56?'在领船通过的那一刻或更早改变西闸，七艘船都进南道。四发鸣炮全部命中。试试把时机推到 57。':
+       t<=103?'领船独自走北道。到第 103 刻，第二艘才进入岔口。只要在这之前或当刻开闸，后面六艘都走南道。':
+       '已有 '+a.north+' 艘进北道。开闸只能改变后船的选择。试试 Q 56，让整个船队进南道。');
+    el('rail').replaceChildren();
+    for(const row of data[g]){
+        const z=result(g,row[0]),bar=document.createElement('span');
+        bar.style.flex=String(z.stop-z.start+1);
+        bar.style.background=z.hp===7?'#14685e':z.hp===5?'#bd8746':'#bd4a32';
+        el('rail').appendChild(bar);
+    }
+    el('boats').replaceChildren();
+    for(let i=0;i<7;i++){
+        const north=i<a.north,n=north?a.north:7-a.north;
+        const x=287+((north?i:i-a.north)-(n-1)/2)*31;
+        let icon=document.createElementNS('http://www.w3.org/2000/svg','use');
+        icon.setAttribute('href','#dart');
+        icon.setAttribute('transform','translate('+x+' '+(north?87:222)+')');
+        el('boats').appendChild(icon);
+    }
+}
+const now=()=>Number(el('when').value);
+el('when').oninput=()=>update(gate,now());
+el('before').onclick=()=>update(gate,now()-1);
+el('after').onclick=()=>update(gate,now()+1);
+el('q').onclick=()=>update(0,now());
+el('e').onclick=()=>update(1,now());
+el('first').onclick=()=>update(0,56);
+el('late').onclick=()=>update(0,57);
+el('rail').onclick=e=>{
+  const r=el('rail').getBoundingClientRect();
+  update(gate,1+Math.floor(624*(e.clientX-r.left)/r.width));
+};
+update(0,56);
+</script>
+</html>
