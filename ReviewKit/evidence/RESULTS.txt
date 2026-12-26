@@ -1,0 +1,54 @@
+SKYRILL 1.0.0 | Windows 11 x64 | Unity Editor 6000.7.0f1 (ea2b73bb28cf)
+Fixed reference: aa7c62ab2b2dcdbe3a1d11fd6f18e11e8ff472d0/skyrill-1.0.0
+Anonymous archive read: 2026-12-27T00:13:06+08:00
+Exact SHA-256 matches: 37/37. 4 task inputs, 5 documents, 28 Unity project inputs.
+Clean project: 28 files before first launch, no Library or local settings copied.
+Two clean imports returned identical original test messages and nine identical PNGs.
+One supplemental Editor file was added to the second copy after both original tests.
+All 28 original Unity inputs matched the delivered files again after execution.
+
+Verify | exit 0
+SKYRILL: PASS checks=1053 boundary=47 frames=997 gates=200,399,596,901 bolts=12 falls=0 flips=7 liveJet=194 grounded=274
+SKYRILL: RENDER OK screenshots=9 steps=997 ticks=901 bolts=12
+
+Play | exit 0
+SKYRILL: PLAY started Unity 6000.7.0f1
+SKYRILL: PLAY PASS demo=997 userTicks=0 falls=0
+
+Extra | exit 0
+REVIEW PASS baseline inputs=997 gates=200,399,596,901 ticks=901 bolts=12 falls=0 enter=reset
+REVIEW PASS recovery inputs=1446 gates=318,593,817,1165 ticks=1165 bolts=12 falls=2 enter=reset
+REVIEW PASS bolt_boundaries=72 gate_cases=192 jet_phases=288 flag_respawns=4 rail_period=192 cooldown=9/10 pause=181
+
+窗口实测记录（AI 助手操作 Unity 编辑器，无真人样本）
+打开 Quarry，Play 后显示 THE INTAKE 和 00/12。默认窄视图与双击放大的
+Game 视图下均显示完整 16:9 画面，窄视图小字较难读，建议放大。
+D 触发计时，A 转向，空格离地，X 从琥珀切换为蓝色，P 打开 SERVICE STOP。
+暂停时为 00:24.26、蓝色、第一室。T 进入演示，见到四室与通关画面，
+终局 12/12、00:15.01、FALLS 0。T 退出后原局仍为暂停、00:24.26 和蓝色。
+P 继续后计时恢复。R 和 Enter 的进度断言由程序输入验证。
+首次开窗出现旧版 Input Manager 的弃用提示，未阻止该版本试玩。
+未将按键重放算作人工独立通关。图片来自项目的绘制函数，不是编辑器窗口截图。
+
+Generated 400 x 225 PNGs | SHA-256
+8c53130b50f103fe65c028bc00c4642c867b016b511c9ee28b228bbeb60bab91  screen-000.png
+d009eb32bd7529507490a3d510c1033e709648d438e45a7730b2bfcb45bdcf44  screen-045.png
+30bbe26d31c4da7dbfef63a00adb1318bf1374ed3a1a1e96b728466f17f3139a  screen-301.png
+c5c8ea0922945304d31944dab379be5d7b058e5e8bf0752b02575156240bf6dc  screen-503.png
+acf8deabb27a006d25048e745dba17518984166aae5ece276a2984ec087269ac  screen-655.png
+b7faff077da8455ad4b0c0c26310c4224ac1ee2470f883889a87460159cc4c92  screen-819.png
+c45b3ac42b26799e4d255890da624c1df7d1548370930bb2595a2dd0b1af42ff  screen-863.png
+08fd66d12219dfdcce6303882c864a7b2b3a3ac2e1df1b4b2dbccd53b3a9fe7b  screen-970.png
+92e2786bfcfd228c8996dfeba736de0e77dfa4a5e459391de4335754e4dc416d  screen-997.png
+3272eae48cea9cf8319e80383c50933c58cdc8d82db7abd14dce9b3bc451a459  baseline-53.png
+234b463533f52015c618f6518cd13f27f7b76db88527cf91e2edd24f3bf0e274  baseline-821.png
+e62195ee97753fb5d98cbeae694edecbb2181f7bd1760ba5e4d48a3501c2b4a7  baseline-850.png
+e2bc8f17ec1ee54188f013d8617cc5de42349a14c401f6cd4f838263537efd1c  baseline-943.png
+34573e1375314dd107e822e70b3b9fe494170ee51f007c1afd87f5318cc53a7d  recovery-1446.png
+cb0ef0ab6a48c83fc03cb24b8340ea5b912e50d643ebeebc9bc3e7c6604f920c  recovery-182.png
+3d6ebdd9fcf3f3def91e3aea7b2c4cfbb984ebdaba965bb74ec0502ccc2cd185  recovery-211.png
+61adaf4c924ceba7d00c3ac9307b04133f14f353d8532202fcbc3973a851acf5  recovery-343.png
+e2e2f1e4505eb015596e80961fb7bef4a0a2b1df37e03fb38d0bd0e1336104e0  recovery-375.png
+7c5267750adc97d42a10856c6fe1e6b7bd184cc65f30a4af43b596168cde726b  recovery-395.png
+adae6b40c934f46c111d273215c13c9341148d78ecea84f683aa564d7f6391f4  recovery-589.png
+97b40789b21c46b90da122cc9ef1d8885af670b2a6960401cf545faafe9305d6  recovery-590.png
