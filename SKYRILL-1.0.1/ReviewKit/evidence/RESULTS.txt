@@ -1,0 +1,34 @@
+风脉井 1.0.1 · 本地运行记录
+Windows 11 x64 / Unity 6000.7.0f1 (ea2b73bb28cf) / 2026-12-27 UTC+8
+全新可写目录导入 32 份工程输入。仅摘录工程生成的结果行。
+
+Verify  exit=0
+SKYRILL: PASS checks=1053 boundary=47 frames=997 gates=200,399,596,901 bolts=12 falls=0 flips=7 liveJet=194 grounded=274
+SKYRILL: RENDER OK screenshots=9 steps=997 ticks=901 bolts=12
+REVIEW PASS baseline inputs=997 gates=200,399,596,901 ticks=901 bolts=12 falls=0 enter=reset
+REVIEW PASS recovery inputs=1446 gates=318,593,817,1165 ticks=1165 bolts=12 falls=2 enter=reset
+REVIEW PASS fracture inputs=1196 gates=200,399,795,1100 ticks=1100 bolts=12 falls=1 enter=reset
+REVIEW PASS break=642 respawn=698 still_broken=761 restored=762 re_landed=812
+REVIEW PASS cadence=5/24/30/60/90/120/144/240 step=53 restore=paused input=tap focus=paused
+REVIEW PASS viewport=6 aspect=16/9
+REVIEW PASS bolt_boundaries=72 gate_cases=192 jet_phases=288 flag_respawns=4 rail_period=192 cooldown=9/10 pause=181
+SKYRILL: SUITE PASS 1.0.1 routes=3 inputs=3639 frames=32
+
+Play  exit=0
+SKYRILL: PLAY started Unity 6000.7.0f1
+SKYRILL: PLAY PASS demo=997 userTicks=0 falls=0
+
+ExportFrames  exit=0
+SKYRILL: EXPORT PASS initial=3 input_frames=3639
+
+独立核对
+两次干净导入生成的 32 张 PNG、三份 CSV 和三份回放数据逐字节一致。
+PowerShell 7 内存编译规则后的三份 CSV 与 Unity 输出逐字节一致。
+与 1.0.0 两条原路线逐步对照，原有 17 列的 2,443 个输入步均一致。
+踏板路线第 698 至 761 步的支撑差异见 comparison.csv。
+
+窗口操作记录（AI 使用键盘）
+第一室 X 后按 P，蓝色相位，00:03.55。T 进入示范，P 暂停于第二室。
+INPUT 0248 / TICK 0216，按 N 一次变为 INPUT 0249 / TICK 0217。
+按 T 退出示范，第一室依旧暂停，蓝色相位，00:03.55。
+程序断言和窗口观察用于复核，独立试玩及最终评分由验收者完成。
