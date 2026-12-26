@@ -1,0 +1,14 @@
+item,x_px,y_px,width_px,meaning
+spawn,27,200,8,center_and_feet
+ledge,0,200,83,neutral
+ledge,96,161,62,neutral
+ledge,173,127,64,neutral
+ledge,252,96,54,neutral
+ledge,320,65,80,neutral
+bolt,127,146,11,radius_x_on_landing
+bolt,205,112,11,radius_x_on_landing
+bolt,279,81,11,radius_x_on_landing
+checkpoint,205,127,64,middle_ledge
+spikes,67,200,15,red
+spikes,139,218,129,red
+lift,360,65,14,radius_x_when_all_bolts
