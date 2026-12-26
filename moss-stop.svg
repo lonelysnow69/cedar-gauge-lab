@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="920" height="562" viewBox="0 0 920 562" role="img" aria-labelledby="title desc">
+ <title id="title">苔原邮社 · 同伴为什么是刹车？</title>
+ <desc id="desc">五格直线。橘色信使从 A 向右滑行，单独出发会越过 D 停在 E。如果蓝色同伴从 C 同时向右，蓝色先到 E，橘色就能在 D 停下。</desc>
+ <defs>
+  <g id="tile"><rect width="88" height="84" rx="14" fill="#dce9ac"/><path d="M12 66l5 5 4-8m31-49 6 2" stroke="#9fbc71" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+  <g id="lane">
+   <rect x="-8" y="-8" width="472" height="100" rx="21" fill="#33533c"/>
+   <use xlink:href="#tile"/><use xlink:href="#tile" x="92"/><use xlink:href="#tile" x="184"/><use xlink:href="#tile" x="276"/><use xlink:href="#tile" x="368"/>
+   <rect x="280" y="4" width="80" height="76" fill="#ffc675" stroke="#af4927" stroke-width="3" stroke-dasharray="6 4" rx="14"/>
+  </g>
+  <g id="shell" stroke="#213a31" stroke-linejoin="round" stroke-width="3">
+   <ellipse cx="46" cy="71" rx="37" ry="6" fill="#829d59" stroke="none" opacity=".6"/>
+   <path d="M8 57q19-10 44-4C58 22 84 24 80 47S69 70 47 70H21Q8 70 8 57Z" fill="#ffe0a4"/>
+   <path d="M64 35l-5-14m11 12 7-13" stroke-linecap="round"/>
+   <g fill="#fbd794"><circle cx="58" cy="21" r="3"/><circle cx="77" cy="19" r="3"/></g>
+   <circle cx="71" cy="43" r="2" fill="#20372b"/>
+   <path d="M77 51q-2 3-6 0" fill="none" stroke-width="2"/>
+   <path fill="currentColor" d="M12 55Q4 23 32 18Q62 16 56 56Q36 64 12 55Z"/>
+   <g transform="rotate(-12 30 18)" stroke-width="2">
+    <rect x="12" y="7" width="33" height="21" rx="3" fill="#fffcef"/>
+    <path d="M12 8l16 13L45 8" fill="none"/>
+   </g>
+  </g>
+  <g id="one" color="#cd542d"><use xlink:href="#shell"/><circle cx="34" cy="42" r="10" fill="#fff8da"/></g>
+  <g id="two" color="#19628e"><use xlink:href="#shell"/><path fill="#fff8da" d="M34 30l12 12-12 12-12-12Z"/></g>
+  <path id="arrow" d="M0 0h112m-12-12 12 12-12 12" stroke-width="5" fill="none" stroke="#47663f" stroke-linecap="round" stroke-linejoin="round"/>
+ </defs>
+ <rect width="920" height="562" rx="22" fill="#f7f1df"/>
+ <path d="M42 119H877M42 329H877" fill="none" stroke="#c5b998" stroke-dasharray="5 7" stroke-width="2"/>
+ <g fill="#204637" font-family="system-ui,'Microsoft YaHei',sans-serif">
+  <text x="47" y="47" font-size="17" letter-spacing="4" font-weight="700" fill="#a13e24">MOSS MAIL　/　苔原邮社</text>
+  <text x="45" y="93" font-size="35" font-weight="800">同样向右滑，怎样停在 D 格？</text>
+  <text x="875" y="94" text-anchor="end" font-size="16" fill="#676f57">邮差手册　•　试投卡 01</text>
+  <text x="46" y="183" font-size="24" font-weight="700">独自送信</text>
+  <text x="46" y="218" font-size="19">橘圆从 A 出发。</text>
+  <text x="46" y="250" font-size="19">邮筒没有刹车，</text>
+  <text x="46" y="282" font-size="19">经过 D，停在 E。</text>
+  <text x="46" y="386" font-size="24" font-weight="700">加一名同伴</text>
+  <text x="46" y="421" font-size="19">蓝菱从 C 同时出发。</text>
+  <text x="46" y="453" font-size="19">它先抵达 E，</text>
+  <text x="46" y="485" font-size="19">橘圆就停在 D。</text>
+  <g font-size="17" text-anchor="middle" font-weight="700">
+   <g id="index"><text x="443" y="161">A</text><text x="535" y="161">B</text><text x="627" y="161">C</text><text x="719" y="161" fill="#b14025">D</text><text x="811" y="161">E</text></g>
+   <use xlink:href="#index" y="202"/>
+  </g>
+  <use xlink:href="#lane" x="399" y="182"/><use xlink:href="#lane" x="399" y="384"/>
+  <g opacity=".28"><use xlink:href="#one" x="399" y="182"/><use xlink:href="#one" x="399" y="384"/><use xlink:href="#two" x="583" y="384"/></g>
+  <use xlink:href="#arrow" x="511" y="224"/><use xlink:href="#arrow" x="497" y="426"/>
+  <use xlink:href="#one" x="767" y="182"/><use xlink:href="#one" x="675" y="384"/><use xlink:href="#two" x="767" y="384"/>
+  <g fill="#60694c" font-size="16"><text x="398" y="299">浅色表示出发位置，实色表示停下的位置。</text><text x="398" y="511">向右一步　·　两格间没有障碍，信使不能穿过同伴。</text></g>
+ </g>
+</svg>
