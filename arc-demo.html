@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同一点，两条水线 · Water Arc</title>
+<style>
+*{box-sizing:border-box}
+body{font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;color:#e9f8f8;background:#0c2331;margin:0}
+main{max-width:870px;padding:5vh 22px;margin:auto}
+h1{font-size:clamp(25px,4.4vw,42px);line-height:1.25;margin:10px 0}
+small{font:bold 13px/1.6 monospace;letter-spacing:.16em;color:#9ae7d3}
+p{color:#b8d0d7;margin:8px 0 18px}
+svg{width:100%;display:block;background:linear-gradient(#102e40,#154455);border-radius:18px;border:1px solid #345362}
+svg text{fill:#c7dfe5;font-size:18px}
+label{display:flex;gap:16px;align-items:center;margin:20px 0 12px;flex-wrap:wrap}
+input{accent-color:#91ecce;min-width:130px;flex:1}
+output{font-weight:700;color:#9ff2d6}
+div{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap}
+button{border:1px solid #466473;background:#153747;border-radius:9px;color:#e4f8f7;padding:10px 16px;font:inherit;cursor:pointer}
+button:hover{border-color:#adffe3}
+#why{background:#173c49;border-radius:13px;padding:16px;margin-top:15px}
+#why strong{color:#9ff2d6}
+a{color:#baf3ef}
+@media(max-width:500px){main{padding:24px 12px}body{font-size:14px}button{padding:7px 9px}label input{order:3;flex-basis:100%}label{justify-content:space-between}}
+</style>
+</head>
+<body>
+<main>
+<small>WATER ARC　/　INTERACTIVE STUDY</small>
+<h1>同一个落点，两条水线</h1>
+<p>喷口高 1.20 m，初速 8.00 m/s。移动半程的测量环，看看它能接住哪条弧线。</p>
+<svg viewBox="0 0 800 410" role="img" aria-label="水面上方两条抛物线，低弧橙色虚线，高弧青色实线">
+<defs><pattern id="grid" width="100" height="70" x="80" y="60" patternUnits="userSpaceOnUse"><path d="M0 70V0H100" fill="none" stroke="#6899ae" stroke-dasharray="3 4" opacity=".58"/></pattern></defs>
+<rect x="80" y="60" width="660" height="280" fill="url(#grid)"/>
+<path d="M80 44V340H750" stroke="#8bb5c6" stroke-width="2" fill="none"/>
+<path d="M0 342H800V410H0Z" fill="#114052"/>
+<g text-anchor="end"><text x="63" y="66">4</text><text x="63" y="136">3</text><text x="63" y="206">2</text><text x="63" y="276">1</text></g>
+<text x="34" y="30">高度 / m</text><text x="68" y="377">0</text>
+<text x="356" y="377">3.20 m</text><text x="687" y="377">6.40 m</text>
+<path d="M400 52V339" stroke="#9cd9e0" stroke-dasharray="6 6" opacity=".5"/>
+<path d="M58 340V273Q58 256 80 256" stroke="#b6d0d8" stroke-width="14" fill="none"/>
+<path id="high" fill="none" stroke="#92ecf9" stroke-width="4"/>
+<path id="low" fill="none" stroke="#f9be76" stroke-width="4" stroke-dasharray="10 8"/>
+<text x="240" y="65" style="fill:#92ecf9">高弧 59.06°</text>
+<text x="193" y="209" style="fill:#f9be76">低弧 20.32°</text>
+<rect id="gate" x="389" width="22" height="35" rx="9" stroke="#eaffff" stroke-width="3" fill="#abffde33"/>
+<circle cx="720" cy="340" r="7" fill="#a5f3d9"/>
+</svg>
+<label for="center">光环中心高度<input id="center" type="range" min="0.6" max="4" step="0.05" value="3.55"><output id="read" for="center"></output></label>
+<div><button data-h="3.55">高环 3.55 m</button><button data-h="2.5">中环 2.50 m</button><button data-h="1.5">低环 1.50 m</button></div>
+<section id="why" aria-live="polite"></section>
+<p>高度允许上下各差 0.25 m，边界计入。两线均精确落在 6.40 m。无风、无阻力，重力加速度取 9.81 m/s²。图中两轴分别缩放。仅作教学演示。</p>
+</main>
+<script>
+'use strict';
+const by=id=>document.getElementById(id), num=x=>x.toFixed(2);
+const paths=[['low','低弧',20.316298180476],['high','高弧',59.06404654337]].map(([id,name,deg])=>{
+ const angle=deg*Math.PI/180,u=8*Math.cos(angle),v=8*Math.sin(angle),T=6.4/u;
+ by(id).setAttribute('d','M80 256Q400 '+(256-35*v*T)+' 720 340');
+ return {name,y:1.2+v*T/2-9.81*T*T/8};
+});
+function show(){
+ const c=Number(by('center').value);
+ by('read').textContent=num(c)+' m';
+ by('gate').setAttribute('y',340-70*(c+0.25));
+ const detail=paths.map(z=>z.name+' '+z.y.toFixed(3)+' m，'+(Math.abs(z.y-c)<=.25?'穿环':z.y>c?'偏高':'偏低'));
+ by('why').innerHTML='<strong>光环范围 '+num(c-.25)+' 至 '+num(c+.25)+' m</strong><br>'+detail.join('　/　');
+}
+by('center').oninput=show;
+for(const b of document.querySelectorAll('button'))b.onclick=()=>{by('center').value=b.dataset.h;show()};
+show();
+</script>
+</body>
+</html>
