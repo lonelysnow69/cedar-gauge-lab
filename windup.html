@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-Hans"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>发条拳社 · 拆一拳看</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#101d2f;--gold:#ffbe49;--milk:#fff0d0;--aqua:#82ebe0;--dim:#a4bdc7;--line:#345063}
+body{background:#0a1423;color:var(--milk);margin:0;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1160px;margin:auto;padding:20px 24px 44px}
+header,footer,.rack,.row,.rule,.presets,.board,.short,.numbers,.control,.digits{display:flex;align-items:center;gap:12px}
+header,footer,.row,.rule,.numbers,.control{justify-content:space-between}
+header{border-bottom:2px solid var(--gold);padding-bottom:15px}
+b,output,.stamp,.tag,.digit,button{font-weight:800}
+.stamp{font:900 italic clamp(19px,3vw,33px)/1 system-ui;letter-spacing:-1px}
+.stamp span,.tag{color:var(--gold)}.tag,small,footer{font-size:13px}
+.tag,.digits,output{font-family:Consolas,monospace}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,3.6vw,46px);line-height:1.27;letter-spacing:-.04em}
+.row{margin:21px 0 17px}.sub{color:var(--dim);font-size:14px;margin-top:6px}
+button{cursor:pointer;background:#203b50;color:var(--milk);border:1px solid #466279;font-size:15px;min-height:43px;padding:8px 16px;border-radius:8px;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid #eaf9b6;outline-offset:3px}button:hover{background:#2e546d}
+button:disabled,input:disabled{opacity:.5;cursor:default}
+button.hot,button[aria-pressed=true]{background:var(--gold);color:#261a15;border-color:#ffd689}
+button.ready{color:#032c30;background:var(--aqua);border-color:#acf9ec}
+button.hit{color:#fff5dc;background:#c63b24;border-color:#f37644}
+main.rehearsal #practice{color:#fff1cf;background:#c63b24;border-color:#f08149}
+.board{align-items:stretch;gap:18px}
+.ring,aside{border:1px solid var(--line);background:#112235;border-radius:14px;overflow:hidden}
+.ring{flex:1;min-width:0}.arena{position:relative}
+svg{width:100%;height:auto;display:block}
+.strip{padding:14px 18px 13px}.rule{color:#c2dbd3;font-size:14px}
+#time{font-weight:800;color:white}input{width:100%;margin:5px 0 0;accent-color:var(--gold);cursor:pointer;height:27px}
+#block{accent-color:var(--aqua)}
+.tracks{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;font-size:12px;font-weight:bold;row-gap:3px}
+.track{position:relative;display:flex;gap:2px;height:13px}
+.track i{flex:1;height:100%;background:#2a4256;min-width:1px}
+.track i.on{background:#efaa3d}.track i.blocked{background:#267f83}.track i.live{background:#77eee0}
+.track i.cross{background:#fa5f43}.track i.now{outline:2px solid #fff;z-index:1}
+aside{width:352px;padding:17px 19px 19px;display:flex;flex-direction:column;gap:14px}
+.numbers{gap:4px}.numbers div{flex:1;padding:6px 9px;background:#0d1c2b;border-radius:5px;text-align:center}
+.numbers small{display:block;color:var(--dim)}.numbers b{font:700 23px/1.4 Consolas,monospace}
+#outcome{font-size:29px;line-height:1.3;color:var(--gold)}
+#explain{min-height:70px;font-size:15px;color:#dfebdf}
+.control output{font-size:24px;color:var(--gold)}.control [for=block]+output{color:var(--aqua)}
+.presets{gap:6px;flex-wrap:wrap}.presets button{flex:1;min-width:61px;padding:6px 9px;font-size:14px}
+.lab{border-top:1px solid var(--line);padding-top:11px}
+.rack{gap:7px}.rack button{padding:6px 10px}
+.row button{flex-shrink:0}
+footer{margin-top:16px;padding:15px 0 0;color:var(--dim);border-top:1px solid var(--line);align-items:flex-start}
+footer span:last-child{white-space:nowrap}.badge{fill:#ffce6e;font:bold 19px monospace}
+@media(max-width:890px){.board{display:block}.ring{margin-bottom:12px}aside{width:100%}#explain{min-height:0}.row{flex-wrap:wrap}.row button{width:100%}.rack{flex-wrap:wrap}.strip{padding:11px 13px}main{padding:16px 12px}.tag{font-size:11px}footer{display:block}footer span{display:block;margin-bottom:6px}}
+@media(max-width:460px){.track{gap:1px}.rack button{padding:8px}header{gap:2px}.numbers b{font-size:21px}.sub{font-size:13px}.rule{align-items:flex-start;flex-direction:column;gap:8px}#practice{position:sticky;top:4px;z-index:3}.tag{letter-spacing:-.4px}}
+</style>
+<main id="cabinet">
+<header><div class="stamp">CLOCK<span>JAB</span> ✦ 发条拳社</div><span class="tag">STAR HALL &nbsp; / &nbsp; STUDY 01</span></header>
+<div class="row"><div><h1>早挡一拍，反而会挨拳。</h1><p class="sub">改动蓝方的防御起点，看同一拳怎样变成反击。也可以自己试一次。</p></div>
+<button id="practice" class="ready">试着防一拳　空格</button></div>
+<div class="board">
+<section class="ring" aria-label="拳路和输入回放">
+<div class="arena">
+<svg viewBox="0 0 760 407" role="img" aria-label="红色铁皮玩具向蓝色拳手伸出弹簧拳">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#172443"/><stop offset=".7" stop-color="#505a95"/><stop offset="1" stop-color="#e18375"/></linearGradient>
+<linearGradient id="metal" x2="0" y2="1"><stop stop-color="#fcdb94"/><stop offset=".55" stop-color="#ffbb53"/><stop offset=".56" stop-color="#e58a27"/></linearGradient>
+<pattern id="stars" width="219" height="145" patternUnits="userSpaceOnUse"><path d="M36 27h8m-4-4v8m91 76h12m-6-6v12" stroke="#ffdc9c" stroke-width="2"/><g fill="#98e2fa"><circle cx="94" cy="50" r="2"/><circle cx="82" cy="101" r="1.4"/><circle cx="197" cy="82" r="1"/></g></pattern>
+<g id="truss" fill="none" stroke="#395676" stroke-width="4">
+<circle r="58"/><circle r="46"/><circle r="22"/><path d="M-55 0H55M0 -55V55M-39 -39L39 39M-39 39L39 -39"/>
+</g>
+<g id="motor" stroke="#111d32" stroke-width="5">
+<path d="M-28 -58H-87" stroke-width="14"/><path d="M-29 -58H-88" stroke="#f2bc4b" stroke-width="5"/>
+<g id="windKey"><ellipse cx="-88" cy="-73" rx="19" ry="16" fill="url(#metal)"/><ellipse cx="-88" cy="-43" rx="19" ry="16" fill="url(#metal)"/><circle cx="-88" cy="-73" r="6"/><circle cx="-88" cy="-43" r="6"/></g>
+<path d="M-20 -55L-31 -9M20 -55L31 -9" stroke-width="19"/><path d="M-20 -55L-31 -9M20 -55L31 -9" stroke="#a8bbc2" stroke-width="8"/>
+<path d="M-55 0V-10Q-53 -27 -32 -27Q-9 -27 -8 -11V0ZM8 0V-10Q12 -27 31 -27Q57 -26 60 -10V0Z" fill="currentColor"/>
+<rect x="-37" y="-94" width="78" height="64" rx="19" fill="currentColor"/>
+<circle cy="-59" r="23" fill="#ffe4ab"/><circle cy="-59" r="15" fill="url(#metal)"/><path d="M-9 -59H9"/>
+<path d="M13 -132L23 -176" stroke-width="9"/><circle cx="23" cy="-176" r="9" fill="#ffb848"/>
+<rect x="-41" y="-161" width="87" height="77" rx="22" fill="currentColor"/>
+<path d="M-29 -149H22" stroke="#fff6e5" stroke-opacity=".58" stroke-linecap="round"/>
+<rect x="-33" y="-139" width="80" height="47" rx="13" fill="#fff2cd"/>
+<rect x="-19" y="-130" width="66" height="24" rx="9" fill="#142038" stroke="none"/>
+<path d="M0 -123v10m30 -10v10" stroke="#ffde79" stroke-linecap="round"/>
+<path d="M-7 -98H33" stroke="#53657b" stroke-width="4"/>
+<circle cx="-39" cy="-115" r="15" fill="url(#metal)"/><path d="M-44 -122l10 14"/>
+</g>
+<g id="mitt" stroke="#121d31" stroke-width="5">
+<rect x="-27" y="-16" width="32" height="34" rx="7" fill="#ffedc8"/><ellipse cx="13" rx="37" ry="31" fill="currentColor"/>
+<path d="M-8 -14Q2 -24 22 -20" fill="none" stroke="#fff3df" opacity=".55" stroke-linecap="round"/>
+<ellipse cx="3" cy="18" rx="17" ry="13" fill="currentColor"/>
+</g>
+</defs>
+<path fill="url(#sky)" d="M0 0H760V407H0z"/>
+<path fill="url(#stars)" d="M0 0H760V407H0z"/>
+<circle cx="380" cy="142" r="69" fill="#fff1c8"/><path fill="#f6ce89" d="M348 90Q309 166 394 207A68 68 0 0 1 348 90"/>
+<g fill="none" stroke="#fbe4b9" stroke-opacity=".62"><ellipse cx="380" cy="142" rx="142" ry="39" transform="rotate(15 380 142)"/><ellipse cx="380" cy="142" rx="170" ry="49" transform="rotate(-20 380 142)"/></g>
+<circle cx="468" cy="193" r="9" fill="#f28862"/>
+<path fill="#1d2a47" d="M0 199H32V184H77V204H121V188H178V213H263V189H287V216H340V206H381V186H400V214H485V204H569V172H625V210H723V190H760V337H0Z"/>
+<use href="#truss" x="52" y="248"/><use href="#truss" x="705" y="248"/>
+<path d="M0 332H760V407H0Z" fill="#394671"/><path d="M0 363H760M0 392H760M0 223H760M0 267H760M0 307H760" stroke="#132039" stroke-width="10"/><path d="M0 223H760M0 267H760M0 307H760" stroke="#bdc1ca" stroke-width="4"/>
+<path fill="#0d182c" d="M0 0H760V55H0z"/><path d="M0 54H760" stroke="#ffbc4a" stroke-width="3"/>
+<text x="25" y="35" class="badge">RUBY</text><text x="735" y="35" text-anchor="end" class="badge">ORLO</text>
+<text x="380" y="36" fill="#fff0d0" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="23" id="caption"></text>
+<g fill="#101d2f" opacity=".55"><ellipse cx="173" cy="352" rx="92" ry="14"/><ellipse cx="587" cy="352" rx="92" ry="14"/></g>
+<g id="blueToy" color="#4c9fc6"><use href="#motor"/><path d="M-24 -158L-30 -189 -9 -174 1 -195 13 -174 34 -190 29 -157Z" stroke="#151b34" stroke-linejoin="round" stroke-width="4" fill="url(#metal)"/><use href="#mitt" transform="translate(3 -55) scale(.76)"/><g id="shield"><use href="#mitt" transform="translate(49 -106) rotate(-28)"/></g></g>
+<g id="redToy" color="#e45239"><use href="#motor"/><use href="#mitt" transform="translate(19 -58) scale(.78)"/>
+<path id="tube" fill="none" stroke="#0e1a2e" stroke-width="17"/><path id="rod" fill="none" stroke="#bbc3c8" stroke-width="8"/><path id="coil" stroke="#ffcb57" stroke-width="4"/><g id="punch"><use href="#mitt"/></g></g>
+<g id="flash"><path id="spikes" stroke="#ffe898" stroke-width="3"/><circle r="14" fill="#fff5d9"/></g>
+<text id="status" x="380" y="390" text-anchor="middle" fill="#fff4da" font-size="17" font-weight="700"></text>
+</svg></div>
+<div class="strip">
+<div class="rule"><span id="time">T 19 / 64</span><div class="rack"><button id="prev" aria-label="上一次输入">−1</button><button id="play" class="hot">从头回放</button><button id="next" aria-label="下一次输入">+1</button></div></div>
+<input type="range" min="0" max="64" value="19" id="scrub" aria-label="回放位置">
+<div class="tracks"><b>上弦</b><div class="track" id="top"></div><b>格挡</b><div class="track" id="lower"></div></div>
+</div></section>
+<aside aria-label="参数与结果">
+<div class="presets"><button id="early">破防</button><button id="exact">防反</button><button id="late">直击</button><button id="short">落空</button></div>
+<div><div class="control"><label for="charge">红方按住上弦</label><output id="ca" for="charge"></output></div>
+<input id="charge" type="range" min="1" max="30" value="15"></div>
+<div><div class="control"><label for="block">蓝方从哪一拍开始挡</label><output id="ba" for="block"></output></div>
+<input id="block" type="range" min="1" max="40" value="16"></div>
+<div class="lab"><div class="tag" id="note">64 次采样后的结果</div><h2 aria-live="polite" id="outcome"></h2></div>
+<div class="numbers"><div><small>蓝方生命</small><b id="hp"></b></div><div><small>蓝方齿数</small><b id="gear"></b></div><div><small>冻结次数</small><b id="hold"></b></div></div>
+<p id="explain"></p>
+</aside>
+</div>
+<footer><span>这是 Unity 游戏的单次交锋示意。固定开局间距 440，回放已放慢。金色是上弦，青色亮格为最先 3 拍招架，红格为金冠接触。<br>桌面键盘可用空格开始练习，再按一次开始防御。触屏请用练习按钮。没按时按防御将按 T40 处理。切走页面会停止回放。</span><span>30 × 40 种组合 · 离线运行</span></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const set=(id,s)=>$(id).textContent=s;
+const attr=(id,key,v)=>$(id).setAttribute(key,String(v));
+const pose=(id,t)=>attr(id,"transform",t);
+const cases=[[15,16,"early"],[15,17,"exact"],[15,20,"late"],[14,16,"short"]];
+const lock=["charge","block","scrub","early","exact","late","short","prev","next","play"];
+let h=15,g=16,t=19,loop=null,trial=false,answered=false,turn=0,saved=null;
+function judge(w,d){
+    const hit=w+4;
+    if(w<15||w>17)return {mark:"SHORT",at:0,hp:100,gear:2,stunR:0,stunB:0,freeze:0};
+    if(d>hit)return {mark:"CLEAN",at:hit,hp:68,gear:2,stunR:0,stunB:29,freeze:8};
+    if(d+2>=hit)return {mark:"PARRY",at:hit,hp:100,gear:3,stunR:25,stunB:0,freeze:6};
+    return {mark:"BREAK",at:hit,hp:68,gear:2,stunR:0,stunB:37,freeze:8};
+}
+const labels={SHORT:"差一点够到",PARRY:"完美招架",BREAK:"破防",CLEAN:"直接命中"};
+function words(v){
+    switch(v.mark){
+        case "SHORT":return "上弦 "+h+" 拍只发出普通拳，够到 357。两人相隔 440，把上弦改为 15 至 17 拍再试。";
+        case "PARRY":return "第 "+v.at+" 拍落在 "+g+" 至 "+(g+2)+" 的招架窗口里。蓝方多得一齿，红方反被震住 25 拍。";
+        case "BREAK":return "招架在第 "+(g+2)+" 拍结束。金冠拳第 "+v.at+" 拍才到，一击加满 4 格压力，蓝方硬直 37 拍。";
+        case "CLEAN":return "金冠拳第 "+v.at+" 拍就到了。蓝方来不及挡，硬直 29 拍。与破防掉血相同，硬直少 8 拍。";
+    }
+}
+function cells(id){
+    return Array.from({length:65},(_,i)=>{
+        const b=document.createElement("i");b.title="T "+i;$(id).appendChild(b);return b;
+    });
+}
+const topRow=cells("top"),bottomRow=cells("lower");
+function paint(){
+    const v=judge(h,g),hit=h+4,crown=!!v.at,deflect=v.mark==="PARRY";
+    const hidden=trial;
+    const freeze=crown?v.freeze:0;
+    const age=t-hit,moveAge=Math.max(0,age-freeze);
+    const blink=!trial&&crown&&age>=0&&age<=freeze+2;
+    const stop=age>=0&&age<freeze;
+    const guarded=t>=g&&(!crown||t<hit||deflect||moveAge>=v.stunB);
+    const pct=Math.min(1,Math.max(0,(t-h)/4));
+    const pull=Math.min(1,Math.max(0,(moveAge-2)/10));
+    const extend=pct*(1-pull);
+    const shake=blink?Math.cos(3*age)*3:0;
+    const recoil=deflect?Math.min(31,moveAge*4):0;
+    const shove=crown&&!deflect?Math.min(61,moveAge*7):0;
+    const redX=173-recoil,blueX=587+shove;
+    const hand=(deflect&&age>=0?291-3*Math.min(age,6):crown?307:246);
+    const tip=Math.round(56+extend*(hand-56));
+    const up=Math.round(-100-22*extend+(t<=h?Math.sin(t*.7)*6:0));
+    const hurt=age>=0&&crown&&!deflect?Math.max(0,1-moveAge/12):0;
+    pose("blueToy","translate("+(blueX+shake)+" 352) scale(-1 1) rotate("+(-12*hurt)+")");
+    pose("shield",guarded?"translate(3 -13) rotate(-7 49 -106)":hurt?"translate(-35 28)":"translate(-7 26)");
+    pose("redToy","translate("+redX+" 352) rotate("+(t>0&&t<=h?-5:0)+")");
+    pose("punch","translate("+tip+" "+up+") rotate("+(-12*(1-extend))+")");
+    const pipe="M36 -79L"+tip+" "+up;
+    attr("rod","d",pipe);attr("tube","d",pipe);
+    let wire="";
+    for(let n=0;n<16;n++){
+        const u=(n+1)/17,x=Math.round(36+(tip-36)*u),y=Math.round(-79+(up+79)*u);
+        wire+="M"+(x-3)+" "+(y-10)+"l6 20";
+    }
+    attr("coil","d",wire);attr("coil","opacity",Math.min(1,extend*2));
+    let ray="";
+    for(let i=0;i<24;i++){
+        const a=i*Math.PI/12,r=i%2===0?46:19;
+        ray+=(i?"L":"M")+Math.round(r*Math.cos(a))+" "+Math.round(r*Math.sin(a));
+    }
+    attr("spikes","d",ray+"Z");
+    attr("spikes","fill",deflect?"#78f7ee":"#ff944b");
+    pose("flash","translate("+(redX+tip+41)+" "+(352+up)+") rotate("+(age*7)+") scale("+(blink?1-.038*age:0)+")");
+    const cap=trial&&t===hit?"CONTACT":t===0?"READY":t<=h?"WIND  "+t:t<hit?(crown?"CROWN":"DRIVE"):v.mark;
+    set("caption",cap);
+    set("status",hidden?(answered?"已按防御 · T"+g:"拳套开始伸出时，按下防御"):age<0?"开局间距 440   /   蓝方生命 100":labels[v.mark]+"   /   蓝方生命 "+v.hp+(stop?"   /   冻结 "+(freeze-age):""));
+    set("time","T "+String(t).padStart(2,"0")+" / 64");
+    $("charge").value=h;$("block").value=g;$("scrub").value=t;
+    set("ca",h+" 拍");set("ba",trial&&!answered?"等待按键":"T "+g);
+    set("outcome",hidden?(answered?"等待接触":"准备防守"):labels[v.mark]);
+    set("note",hidden?"练习中":"64 次采样后的结果");
+    set("explain",hidden?(answered?"已记下起挡时刻。":"从松开发条到接触只有四拍。把前三拍招架窗口对准接触点。按下后视为持续防御。"):words(v));
+    set("hp",hidden?"—":v.hp);set("gear",hidden?"—":v.gear);set("hold",hidden?"—":v.freeze);
+    for(let i=0;i<=64;i++){
+        topRow[i].className=(i>0&&i<=h?"on":i===v.at&&crown?"cross":"")+(i===t?" now":"");
+        bottomRow[i].className=((!trial||answered)&&i>=g?(i<g+3?"live":"blocked"):"")+(i===t?" now":"");
+    }
+    for(const [a,b,id] of cases)attr(id,"aria-pressed",!trial&&h===a&&g===b);
+    for(const id of lock)$(id).disabled=trial;
+    $("cabinet").className=trial?"rehearsal":"";
+    set("practice",trial?(answered?"已举起拳套":"现在防御　空格"):turn?"再试一拳　空格":"试着防一拳　空格");
+    set("play",loop!==null&&!trial?"暂停回放":t===0||t>=64||t===hit?"从头回放":"继续回放");
+}
+function halt(){
+    if(loop!==null)clearInterval(loop);
+    loop=null;
+}
+function seek(u){
+    halt();t=Math.max(0,Math.min(64,u));paint();
+}
+function select(a,b){
+    h=a;g=b;seek(h+4);
+}
+function finish(cancel){
+    halt();
+    if(cancel&&saved)[h,g,t]=saved;
+    else if(!answered)g=40;
+    trial=false;answered=false;saved=null;paint();
+}
+function practice(){
+    if(trial){
+        if(!answered){g=Math.max(1,t);answered=true;paint()}
+        return;
+    }
+    halt();saved=[h,g,t];
+    trial=true;answered=false;h=[15,17,16][turn++%3];g=40;t=0;
+    loop=setInterval(()=>{
+        t++;
+        if(t>=h+5){t=h+4;finish(false)}else paint();
+    },165);
+    paint();
+}
+$("practice").onclick=practice;
+$("prev").onclick=()=>seek(t-1);
+$("next").onclick=()=>seek(t+1);
+$("charge").oninput=e=>select(+e.target.value,g);
+$("block").oninput=e=>select(h,+e.target.value);
+$("scrub").oninput=e=>seek(+e.target.value);
+for(const [a,b,id] of cases)$(id).onclick=()=>select(a,b);
+$("play").onclick=()=>{
+    if(loop!==null){halt();paint();return}
+    if(t===h+4||t===64)t=0;
+    loop=setInterval(()=>{t++;if(t===64)halt();paint()},78);paint();
+};
+document.addEventListener("keydown",e=>{
+    if(e.code==="Escape"&&trial){finish(true);return}
+    if(e.code!=="Space"||e.ctrlKey||e.shiftKey||e.altKey||e.metaKey)return;
+    if(!trial&&e.target.tagName==="BUTTON"&&e.target!==$("practice"))return;
+    e.preventDefault();if(!e.repeat)practice();
+});
+document.addEventListener("visibilitychange",()=>{
+    if(document.hidden){if(trial)finish(true);else {halt();paint()}}
+});
+paint();
+</script></html>
