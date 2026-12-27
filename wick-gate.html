@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-ypz6UitwE4wQb8f0i9xBAJdjqHJPGqO7tZ1hy1hVpmI='; base-uri 'none'; form-action 'none'">
+<title>引灯人 · 第六步 | Wickward</title>
+<style>
+:root{color-scheme:dark;--ink:#101521;--paper:#ffefce;--f:#ffc76f;--mint:#81dec5;--dust:#acbac4;--line:#56414b}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1170px;padding:24px clamp(14px,3vw,38px);background:radial-gradient(ellipse at 0 0,#34283e,transparent 60%),var(--ink);color:var(--paper);font:16px/1.6 "Microsoft YaHei",system-ui,sans-serif}
+nav,header,.facts,.keys,.bottom,.banner{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header{padding:4px 0 23px;justify-content:space-between;border-bottom:1px solid #785843}
+b{color:var(--f)}header b{font:700 clamp(20px,4vw,30px) Georgia,serif;letter-spacing:4px}header span{font:13px ui-monospace,monospace;color:var(--dust);letter-spacing:.06em}
+header i{font-style:normal;color:var(--f);letter-spacing:.25em}
+h1,h2,p{margin:0}h1{font-size:clamp(21px,3vw,34px);line-height:1.4;letter-spacing:.025em;margin:22px 0 4px}h2{font-size:18px}
+p{color:var(--dust)}nav{margin:20px 0 18px}button{appearance:none;cursor:pointer;font:inherit;color:var(--paper);border:1px solid #685461;border-radius:8px;padding:8px 14px;background:#252536;touch-action:manipulation}
+button:hover,button:focus-visible{border-color:var(--f);background:#443443;outline-offset:3px}
+button[aria-pressed=true]{background:var(--f);border-color:var(--paper);color:var(--ink);font-weight:bold}button:disabled{cursor:default;color:#748096;background:#191f2a;border-color:#3a3b4d}
+main{display:grid;grid-template-columns:1fr minmax(287px,31%);gap:20px}.board,aside{border:1px solid #795745;background:#191c2b;border-radius:17px;padding:13px;min-width:0}
+.board{background:#101622;position:relative;align-self:start}.banner{font-size:14px;padding:0 3px 12px;justify-content:space-between}.banner span{color:#ff9d7f}
+#floor{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:2px;background:#0e121d}
+.tile{aspect-ratio:1;border-radius:8%;position:relative;display:grid;place-items:center;overflow:hidden}
+.wall{background:linear-gradient(177deg,#3c394e 4%,#23253a 5% 74%,#15172a 75%);box-shadow:inset 0 1px #56424d}
+.wall:nth-child(3n)::before{content:"";width:32%;height:29%;border:1px solid #654947;transform:translateY(-27%) rotate(45deg)}
+.ground{background:linear-gradient(#40545f 4%,#344752 6% 91%,#283241 92%)}.ground:nth-child(3n){filter:brightness(1.065)}
+.tile.red{background:repeating-linear-gradient(115deg,transparent 0 7px,#bb48494f 8px 10px),#77353f;box-shadow:inset 0 0 0 1.7px #f9775d}
+.tile svg{position:absolute;width:89%;height:89%;display:block;filter:drop-shadow(0 2px 3px #15112080)}
+.tile small{position:absolute;bottom:1px;left:2px;color:#c3d6dcbb;font:clamp(8px,1vw,11px) monospace;text-shadow:1px 1px 1px #141522}
+.tile.lead{box-shadow:inset 0 0 0 2px #f8c861;background-color:#624c41}.tile.wound{background:#aa3741;box-shadow:inset 0 0 0 3px #fa896a}
+.legend{font-size:13px;line-height:1.9;color:var(--dust);padding:10px 4px 1px}
+aside{padding:17px 18px;display:flex;flex-direction:column;gap:14px}
+.facts{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px}
+.facts span{color:var(--dust);font-size:13px}.facts b{display:block;font:700 19px/1.4 ui-monospace,monospace;color:var(--mint)}.facts>span:first-child b{color:#ff9277}
+.keys{justify-content:space-between;display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.keys button{padding:7px 3px;font-weight:600}.keys button:first-child{grid-column:2}.keys button:nth-child(2){grid-column:1}
+[data-key=B]:enabled{color:var(--f);border-color:#b68147}
+.queue{display:flex;justify-content:space-between;align-items:center;font-size:14px}.queue code{font-size:17px;color:var(--mint)}
+#note{font-size:15px;color:var(--paper);min-height:76px;border-left:3px solid var(--mint);padding:5px 12px;background:#242b39}
+#note.hurt{border-color:#fb8064;color:#ffbdab}#tape{color:var(--f);font-size:18px;letter-spacing:.1em}
+.bottom{margin-top:auto}.bottom button{flex:1;font-size:14px}
+footer{font-size:14px;margin:18px 0 12px;color:var(--dust)}footer strong{color:var(--mint)}
+@media(max-width:810px){body{padding-top:14px}header{padding-bottom:12px}main{grid-template-columns:1fr;gap:10px}nav{gap:6px;margin:12px 0}nav button{font-size:14px;padding:5px 8px}.board{padding:8px}.banner{font-size:12px;padding-bottom:6px}aside{gap:10px;padding:12px 14px}.facts{padding-bottom:7px}.facts b{font-size:17px}.keys{grid-template-columns:repeat(4,1fr)}.keys button:first-child,.keys button:nth-child(2){grid-column:auto}.legend{font-size:12px;padding-top:5px}.keys button{font-size:15px}#note{min-height:58px}h1{margin-top:14px}p{font-size:14px}}
+@media(max-width:470px){.tile small{display:none}#floor{gap:1px}nav{display:grid;grid-template-columns:repeat(2,1fr)}header span{display:none}.keys{gap:5px}.banner{flex-wrap:nowrap}.banner span{font-size:11px}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="hero" viewBox="0 0 40 40"><path fill="#ed6833" d="M23 16 37 12 33 19 39 25 29 23 27 37 12 34 6 37 10 22Z"/><path fill="#171828" d="M6 13 17 3 31 14 26 24 18 29 8 23Z"/><path fill="#ffe5aa" d="M7 15 29 16 24 23 18 26 13 23Z"/><path fill="#201932" d="M12 18 17 19 14 21ZM21 19 26 17 24 21Z"/><path fill="#ffbf56" d="M0 15 20 1 36 16Z"/><path fill="#af4828" d="M4 15 20 1 14 14 35 15 17 17Z"/><path fill="#ffce65" d="M29 23h9v11h-9Z"/></symbol>
+<symbol id="lost" viewBox="0 0 40 40"><path fill="#ef843a" d="M20 2 25 13 32 8 34 22 28 34 22 37 9 32 5 19 10 10 16 14Z"/><path fill="#ffe79c" d="M8 19 14 15 20 19 26 15 32 18 28 28 20 34 11 28Z"/><path fill="#222135" d="M13 20h4v6h-4ZM23 20h4v6h-4Z"/></symbol>
+<symbol id="bound" viewBox="0 0 40 40"><path fill="#52e1c5" d="M20 2 25 13 32 8 34 22 28 34 22 37 9 32 5 19 10 10 16 14Z"/><path fill="#c6fae0" d="M8 19 14 15 20 19 26 15 32 18 28 28 20 34 11 28Z"/><path fill="#122634" d="M13 20h4v6h-4ZM23 20h4v6h-4Z"/></symbol>
+<symbol id="moth" viewBox="0 0 40 40"><path fill="#c890cb" d="M18 18 1 7 5 19 0 28 18 26 39 29 35 19 39 8Z"/><ellipse cx="20" cy="21" rx="8" ry="12" fill="#452745"/><circle cx="20" cy="21" r="6" fill="#f7d6a6"/><circle cx="20" cy="21" r="3" fill="#b33547"/></symbol>
+<symbol id="cross" viewBox="0 0 40 40"><path fill="#bf7caa" d="M4 5 15 12 20 3 25 12 36 5 32 23 37 35 3 35 9 23Z"/><path fill="#322136" d="M4 19 20 8 36 19 20 31Z"/><path stroke="#ffe0b5" stroke-width="3" d="M20 12V26M13 19H27"/></symbol>
+<symbol id="hound" viewBox="0 0 40 40"><path fill="#c988be" d="M4 6 13 11 20 4 27 11 36 6 31 19 35 34 4 34 9 19Z"/><path fill="#39213c" d="M4 20 20 7 36 20 20 34Z"/><path stroke="#ffdea5" stroke-width="3" d="M14 14 26 26M14 26 26 14"/></symbol>
+<symbol id="mint" viewBox="0 0 40 40"><path fill="#479881" d="M20 6 36 21 20 37 4 21Z"/><path stroke="#c0fadd" stroke-width="5" d="M10 21H30M20 11V31"/></symbol>
+<symbol id="bell" viewBox="0 0 40 40"><path fill="#ffcb6e" d="M5 29 10 24 11 13 20 6 29 13 30 24 35 29Z"/><circle cx="20" cy="31" r="4" fill="#ffb24d"/></symbol>
+<symbol id="gate" viewBox="0 0 40 40"><path fill="#3c1d32" stroke="#ed9751" stroke-width="3" d="M8 35V9H32V35ZM1 5Q20 10 39 5"/><path fill="#ffcd72" d="M20 13 27 23 20 30 13 23Z"/></symbol>
+</svg>
+<header><div><b>WICKWARD</b>　<i>引灯人</i></div><span>VAULT 01　/　SEED 0341　/　DUSK</span></header>
+<h1 id="ask">护送灯灵</h1><p id="goal"></p>
+<nav aria-label="选择情境"><button data-mode="0">01　队尾遇险</button><button data-mode="1">02　两敌交叉</button><button data-mode="2">03　抢先击破</button><button data-mode="3">自由试走</button></nav>
+<main><section class="board"><div class="banner"><b>苔门 · 第一层</b><span id="phase">红格</span></div><div id="floor" role="img" aria-label="十三列九行的地牢。红格表示守卫攻击范围。"></div>
+<div class="legend">斗笠为队首，青焰为队尾。金焰可接入队伍，薄荷恢复生命。红色斜线标记攻击区。</div></section>
+<aside><div class="facts"><span>生命<b id="hearts"></b></span><span>铃数<b id="bells"></b></span><span>回合<b id="step"></b></span></div>
+<div class="queue"><h2>队伍格号</h2><code id="chain"></code></div>
+<div class="keys"><button data-key="U">↑ 上</button><button data-key="L">← 左</button><button data-key="D">↓ 下</button><button data-key="R">右 →</button><button data-key="F">F 反转</button><button data-key=".">等一回</button><button data-key="B">B 敲铃</button></div>
+<div class="queue">回放指令 <code id="tape"></code></div>
+<div aria-live="polite" id="note"></div>
+<div class="bottom"><button id="undo">撤销一步</button><button id="reset">重置情境</button></div></aside></main>
+<footer><strong>玩法切片</strong>　这里只开放第一层前六步。支持方向键、F、B 及句点等待。回放里的 D 代表向下。可在此撤销对比，Unity 正式玩法不能撤销。</footer>
+<script>"use strict";
+const tiles="##############.#*.V+....S##....###+...##......#M...##...#.#....*##.....D.....##...oo*....###G..#..##.V###############";
+const keyOrder="URDL.FB",delta=[-13,1,13,-1],nest=[47,18,101,71],offset=[1,1,3,2],period=[3,4,4,4];
+const X=p=>p%13,Y=p=>Math.floor(p/13),dist=(p,q)=>Math.abs(X(p)-X(q))+Math.abs(Y(p)-Y(q));
+const range=nest.map((p,i)=>{
+ let cells=new Set();
+ if(i===0){for(let d of [-14,-13,-12,-1,1,12,13,14])if(tiles[p+d]!=="#")cells.add(p+d);}
+ else for(let d of (i===3?[-14,-12,12,14]:delta)){
+   for(let j=1;j<=4&&tiles[p+j*d]!=="#";j++)cells.add(p+j*d);
+ }
+ return cells;
+});
+const firing=m=>nest.map((_,i)=>m.foe[i]>0&&(offset[i]+m.turn)%period[i]===0);
+function play(tape){
+ let m={turn:0,hp:7,energy:2,chain:[24],foe:[1,2,2,2],got:[],hit:[],lost:0,cut:[],ok:true};
+ for(let key of tape){
+  m.ok=false;
+  let k=keyOrder.indexOf(key);
+  if(k<0||m.turn>=6)continue;
+  let old=m.chain[0],next=old+delta[k],t=m.chain;
+  if(k<4&&(tiles[next]==="#"||tiles[next]==="G"&&t.length<3||t.slice(0,-1).includes(next)))continue;
+  if(k===5&&t.length<2||k===6&&!m.energy)continue;
+  m.ok=true;m.cut=[];m.hit=[];
+  let active=firing(m);
+  function strike(i){
+    m.foe[i]--;
+    if(!m.foe[i]){m.cut.push(i);if(k!==6)m.energy=Math.min(3,m.energy+1);}
+  }
+  if(k<4){
+    let enemy=nest.indexOf(next);
+    if(enemy!==-1&&m.foe[enemy])strike(enemy);
+    else{
+      let item=m.got.includes(next)?".":tiles[next];
+      t.unshift(next);
+      if(item==="*")m.energy=Math.min(3,m.energy+1);else t.pop();
+      if(item==="+")m.hp=Math.min(7,m.hp+2);
+      if(item==="o")m.energy=Math.min(3,m.energy+2);
+      if("+o*".includes(item))m.got.push(next);
+    }
+  }
+  if(k===5)t.reverse();
+  if(k===6){
+    m.energy--;
+    nest.forEach((p,i)=>{if(m.foe[i]&&t.some(z=>dist(p,z)<=2))strike(i);});
+  }else{
+    active.forEach((a,i)=>{
+      if(!a||!m.foe[i])return;
+      let slots=t.filter(q=>range[i].has(q));
+      if(slots.length)m.hit.push({i,slots});
+    });
+  }
+  m.lost=m.hit.length;m.hp=Math.max(0,m.hp-m.lost);m.turn++;
+ }
+ return m;
+}
+
+const $=s=>document.getElementById(s);
+let tape="DDDDL",start=tape,arena=0,feedback="";
+const modes=[
+ ["同一守卫扫中两格，会扣几点？","DDDDL","先试向下，再撤销改向左。比较队首与队尾的落点。"],
+ ["两道攻击落在同一格","DL","从 36 向左走，蛾与斜卫会同时命中。"],
+ ["能在攻击前击倒守卫吗？","DDLL.","向左攻击 47 格的飞蛾，和原地等一回合比较。"],
+ ["自己走前六步","", "从右上角出发。先向下走三格，接上第一只灯灵。"]
+];
+function paint(){
+ let m=play(tape),active=firing(m),after=tape.length===6,prev=play(tape.slice(0,-1));
+ let signals=after?firing(prev):active;
+ $("ask").textContent=modes[arena][0];$("goal").textContent=modes[arena][2];
+ $("step").textContent=m.turn+" / 6";
+ $("hearts").textContent=m.hp+" / 7";$("bells").textContent=m.energy+" / 3";
+ $("tape").textContent=tape||"—";$("chain").textContent=m.chain.join(" → ");
+ let letters=["蛾","直卫","直卫","斜卫"];
+ let bits="";
+ for(let i=0;i<117;i++){
+  let s=tiles[i],u=m.chain.indexOf(i),foe=nest.indexOf(i),hot=signals.some((z,n)=>z&&range[n].has(i));
+  let icon="",kind=s==="#"?"wall":"ground";
+  if(foe>=0&&m.foe[foe])icon=["moth","cross","cross","hound"][foe];
+  else if(!m.got.includes(i))icon=({"*":"lost","+":"mint","o":"bell","G":"gate"})[s]||"";
+  if(u>=0)icon=u===0?"hero":"bound";
+  let state=hot?" red":"";
+  if(m.hit.some(g=>g.slots.includes(i)))state+=" wound";
+  if(u===0)state+=" lead";
+  bits+='<span class="tile '+kind+state+'">'+(icon?'<svg viewBox="0 0 40 40" aria-hidden="true"><use href="#'+icon+'"></use></svg>':'')+(s==="#"?"":"<small>"+i+"</small>")+"</span>";
+ }
+ $("floor").innerHTML=bits;
+ $("phase").textContent=after?"第 6 步的攻击范围":"下一步的攻击范围";
+ let note=feedback;
+ if(!note&&tape.length){
+   if(m.lost>0)note=m.hit.map(g=>letters[g.i]+nest[g.i]+" 命中 "+g.slots.join("、")).join("，")+"。按攻击来源计，共扣 "+m.lost+" 点。";
+   else if(tape.endsWith("B"))note="消耗一枚铃，整队免伤。范围内每名敌人受到 1 点伤害。";
+   else if(m.cut.length)note="行动先于敌人结算。击倒 "+nest[m.cut[0]]+" 格守卫，近战补一枚铃。";
+   else if(m.chain.length>prev.chain.length)note="灯灵加入队尾。以后攻击落在队尾也会扣血。";
+   else note="本步平安。每一步都先移动或出招，再按守卫逐个结算。";
+ }
+ $("note").textContent=note||"选择一个方向开始。撞墙和无效指令不计步。";
+ $("note").className=m.lost&&!feedback?"hurt":"";
+ $("undo").disabled=tape.length===0;
+ for(let btn of document.querySelectorAll("[data-key]"))btn.disabled=after||!play(tape+btn.dataset.key).ok;
+ for(let b of document.querySelectorAll("[data-mode]"))b.setAttribute("aria-pressed",String(+b.dataset.mode===arena));
+}
+function command(c){
+ if(tape.length>=6){feedback="已走完六步。可以撤销或切换情境。";paint();return;}
+ let m=play(tape+c);feedback="";
+ if(!m.ok)feedback="这一步不可用。回合和资源不变。";else tape+=c;
+ paint();
+}
+document.addEventListener("click",e=>{
+ let btn=e.target.closest("button");if(!btn)return;
+ feedback="";
+ if(btn.hasAttribute("data-key")){command(btn.dataset.key);return;}
+ if(btn.hasAttribute("data-mode")){arena=+btn.dataset.mode;start=tape=modes[arena][1];}
+ if(btn.id==="undo")tape=tape.slice(0,-1);
+ if(btn.id==="reset")tape=start;
+ paint();
+});
+document.addEventListener("keydown",e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey||e.repeat)return;
+ if(e.code==="Space"&&e.target.tagName==="BUTTON")return;
+ let k=({ArrowUp:"U",ArrowRight:"R",ArrowDown:"D",ArrowLeft:"L",KeyF:"F",KeyB:"B",Period:".",Space:"."})[e.code];
+ if(k){e.preventDefault();command(k);}
+});
+paint();</script></body></html>
