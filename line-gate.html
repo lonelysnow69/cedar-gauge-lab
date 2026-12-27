@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>极光夜班 ｜ 十秒试轨</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#352243,transparent 48%),#090e20;color:#fff3d7;font-family:system-ui,"Microsoft YaHei",sans-serif}
+main{margin:auto;max-width:1070px;padding:2.3vw 20px 34px}header,.bar,.flex,.tabs{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid #65719666;padding-bottom:16px;margin-bottom:20px}
+h1,h2,p{margin:0}h1{font-size:clamp(24px,3.4vw,43px);font-style:italic;line-height:1.05;letter-spacing:-.02em;font-weight:950}
+small,.caption{font:bold 12px/1.55 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:#adc1e1}
+b{color:#ff7755}h1 b{letter-spacing:-.1em;margin-right:10px}header .tag{background:#ffca56;color:#101426;font-weight:800;padding:6px 13px;font-size:14px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:24px}
+.screen{border:1px solid #455579;background:#10162a;position:relative;border-radius:4px;overflow:hidden}
+canvas{width:100%;height:auto;display:block;aspect-ratio:600/512}
+.bar{padding:12px 17px;background:#121b34;border-bottom:1px solid #334164;min-height:63px}
+output{font-weight:900;font-size:24px;letter-spacing:.025em;font-variant-numeric:tabular-nums;color:#ffcf65}
+#signal{font-size:16px;font-weight:800;text-align:center;min-width:90px;color:#56e5c1}
+.buttons{display:grid;gap:6px;grid-template-columns:repeat(4,1fr);padding:4px 6% 10px}
+button{border:1px solid #46567e;background:#1a2543;font:inherit;color:#edf3ff;cursor:pointer;font-size:15px;font-weight:650;padding:10px 13px;border-radius:4px}
+button:hover{filter:brightness(1.18)}button:focus-visible{outline:3px solid white;outline-offset:2px}
+button:disabled{cursor:default;filter:brightness(.55)}.buttons button{background:var(--c);border:0;color:#111933;font:bold 26px/1.1 monospace;box-shadow:inset 0 -5px #11193350;padding:12px 0 16px;touch-action:none;user-select:none}
+.buttons .down{transform:translateY(4px);box-shadow:inset 0 -2px #11193340;background:white}
+aside{padding-top:8px}h2{font-size:32px;margin:0 0 10px;line-height:1.3}p{font-size:15px;line-height:1.7;color:#c0cce1}
+.actions,.tabs{margin:17px 0 8px;display:flex;gap:9px}.actions button{flex:1}#start{background:#ff7044;color:#080f21;font-weight:850;border:none;flex:1.45}
+.tabs button{flex:1;padding:8px 3px;font-size:13px}.tabs button[aria-pressed=true]{color:#69f4cb;border-color:#69f4cb}
+table{width:100%;text-align:right;border-collapse:collapse;margin:14px 0;font-size:14px;color:#c7d7ef;font-variant-numeric:tabular-nums}
+th,td{padding:9px 0;border-bottom:1px solid #43547485}th{text-align:left;color:#fff3d7}td:last-child{width:22%;color:#fff3d7}
+#result{margin-top:11px;min-height:58px;border-left:3px solid #5bebc6;padding-left:12px;color:#e4edff}
+.foot{margin-top:20px;color:#93a8ce;font-size:13px;border-top:1px solid #344164;padding-top:13px}
+@media(max-width:760px){.grid{grid-template-columns:1fr;gap:7px}main{padding:13px 12px 20px;max-width:570px}header{margin-bottom:12px;gap:6px;padding-bottom:10px}h2{font-size:25px;margin-bottom:5px}header small{letter-spacing:0;font-size:10px}header .tag{font-size:11px;padding:4px 8px}.bar{min-height:42px;padding:7px 12px}.actions{margin:9px 0}.buttons button{padding:8px 0 10px}.caption{font-size:10px}.bar output{font-size:19px}#signal{font-size:13px}}
+@media(min-width:761px) and (max-height:902px){main{padding-top:12px;max-width:min(1070px,calc(100vh + 265px))}header{padding-bottom:9px;margin-bottom:13px}h1{font-size:31px}
+.grid{grid-template-columns:minmax(0,min(57%,calc((100vh - 276px) * 1.17))) 1fr;gap:24px}
+.bar{padding:6px 13px;min-height:46px}output{font-size:21px}.buttons{padding:1px 6% 8px}.buttons button{padding:6px 0 10px;font-size:23px}.actions{margin-top:10px}.actions button{padding:8px 10px}
+aside{padding-top:0}h2{font-size:28px}table{margin:12px 0}th,td{padding:7px 0}.tabs{margin-top:12px}.foot{margin-top:10px}}
+@media(min-width:761px) and (max-height:600px){.grid{grid-template-columns:365px 1fr}main{max-width:830px}}
+</style>
+<main><header><div><h1><b>///</b>AURORA LINE</h1><small>夜班 07 · DEPOT　/　120 BPM　/　10 SEC</small></div><div class="tag">静音试轨</div></header>
+<section class="grid"><div>
+<div class="screen">
+<div class="bar"><div><div class="caption">Score</div><output id="score">00000</output></div><div id="signal">等待发车</div><div style="text-align:right"><div class="caption">Combo</div><output id="combo">00</output></div></div>
+<canvas id="stage" width="1200" height="1024" aria-label="四轨节奏练习，音符落到白线时按 D F J K，带尾巴的长按到白帽再放开，避开红叉"></canvas>
+<div class="buttons"><button style="--c:#ff754f">D</button><button style="--c:#ffc859">F</button><button style="--c:#58dfd7">J</button><button style="--c:#88b2ff">K</button></div></div>
+<div class="actions"><button id="start">试一趟　Space</button><button id="demo">演示</button><button id="reset">复位</button></div>
+</div><aside>
+<h2>同时按下，<br>能差几毫秒？</h2>
+<p>首拍同时按 <b>F + J</b>，下一拍长按 K。色块到白线时按下，白色尾端到线时松开。红叉前后 100 毫秒内，该轨要保持松开。</p>
+<div class="tabs"><button data-gap="0" aria-pressed="true">同步</button><button data-gap="55" aria-pressed="false">相差 55 ms</button><button data-gap="56" aria-pressed="false">相差 56 ms</button></div>
+<p id="test">选择时差即可重播。演示中每组双键的第二键按此值延后，手动试轨不受影响。</p>
+<table><tbody>
+<tr><th>精准</th><td>≤ 36 ms</td><td id="exact">0</td></tr>
+<tr><th>良好</th><td>≤ 78 ms</td><td id="good">0</td></tr>
+<tr><th>擦线</th><td>≤ 120 ms</td><td id="near">0</td></tr>
+<tr><th>漏判 / 断尾</th><td>超出窗口</td><td id="miss">0</td></tr>
+<tr><th>双键连结</th><td>≤ 55 ms</td><td id="links">0 / 4</td></tr>
+<tr><th>避开红叉</th><td>± 100 ms</td><td id="safe">0 / 2</td></tr>
+</tbody></table>
+<p id="result" aria-live="polite">10 秒，27 个计分点。双键连结每次另加 240 分，避开红叉每次加 200 分。满分 28,360。</p>
+</aside></section>
+<p class="foot">极光夜班 · 浏览器静音练习　原谱第 8 至 11 小节，含 2 秒预备。选段不判失败，包含计分与双键实验。完整版在 Godot 内运行，使用独立音轨、变速、校准、镜像与输入回放。仅在当前页面运行，不记录设备信息。</p>
+</main><script>
+"use strict";
+const cells=[[2000,1,2000,0],[2000,2,2000,0],[2500,3,3250,0],[3000,1,3000,0],[3500,0,3500,0],[3750,2,3750,0],[4000,0,4000,0],[4250,1,4250,0],[4500,2,4500,0],[4750,3,4750,1],[5000,0,5000,0],[5500,1,5500,0],[5500,3,5500,0],[6000,2,6000,0],[6000,3,6000,0],[6500,1,6500,0],[6750,0,6750,0],[7000,2,7000,0],[7250,1,7250,1],[7500,3,7500,0],[8000,1,9000,0],[8250,3,8250,0],[8500,2,8500,0],[8750,0,8750,0],[9250,2,9250,0],[9500,0,9500,0],[9500,3,9500,0]];
+const $=id=>document.getElementById(id);
+const pads=[...document.querySelectorAll(".buttons button")],tabs=[...document.querySelectorAll(".tabs button")];
+const shades=["#ff754f","#ffc859","#58dfd7","#88b2ff"];
+let state,session="intro",epoch=0,gap=0,t=0;
+const msg=$("result").textContent;
+const active=()=>session==="demo"||session==="run";
+const fmt=s=>s.toLocaleString("en-US");
+const pointers=Array.from({length:4},()=>new Set());
+function reset(){
+  t=0;session="intro";pointers.forEach(a=>a.clear());
+  state={down:[false,false,false,false],hold:[null,null,null,null],
+    notes:[],deadlines:[],demo:[],score:0,combo:0,peak:0,exact:0,good:0,near:0,miss:0,links:0,safe:0};
+  for(const [at,lane,end,red] of cells){
+    const n={at,lane,end,red},prev=state.notes.at(-1);
+    if(prev && prev.at===at){prev.peer=n;n.peer=prev;}
+    state.notes.push(n);
+    if(red)state.deadlines.push([at-100,0,n],[at+101,1,n]);
+    else{
+      state.deadlines.push([at+121,2,n]);
+      if(end>at)state.deadlines.push([end+121,3,n]);
+      const tt=at+(n.peer?gap:0);
+      state.demo.push([tt,lane,true],[end>at?end:tt+35,lane,false]);
+    }
+  }
+  state.deadlines.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  state.demo.sort((a,b)=>a[0]-b[0]);
+  $("result").textContent=msg;$("signal").textContent="等待发车";$("start").textContent="试一趟　Space";
+  refresh();draw(1560);
+}
+function start(auto){
+  if(window.innerWidth<=760)$("stage").closest(".screen").scrollIntoView({block:"start"});
+  reset();epoch=performance.now();session=auto?"demo":"run";
+  $("start").textContent="重来　Space";
+  $("result").textContent=auto?"自动演示　·　双键间隔 "+gap+" ms":"手动试轨　·　沿白线击打，D、F、J、K 对应四条轨道。";
+  update(epoch);
+}
+function refresh(){
+  const s=state;
+  for(const k of ["exact","good","near","miss"])$(k).textContent=s[k];
+  $("links").textContent=s.links+" / 4";$("safe").textContent=s.safe+" / 2";
+  $("combo").textContent=String(s.combo).padStart(2,"0");
+  $("score").textContent=String(s.score).padStart(5,"0");
+  pads.forEach((e,i)=>e.classList.toggle("down",s.down[i]));
+}
+function flag(n){
+  n.hit=true;state.combo=0;$("signal").textContent="触碰红叉";
+}
+function hit(n,ms,tail){
+  const s=state,err=Math.abs(ms-(tail?n.end:n.at));
+  if(tail){n.closed=true;s.hold[n.lane]=null;}
+  else n.hit=true;
+  if(err>120){
+    s.combo=0;s.miss++;$("signal").textContent=tail?"断尾":"漏判";return;
+  }
+  s.peak=Math.max(s.peak,++s.combo);
+  if(err<=36){s.exact++;s.score+=1000;}
+  else if(err<=78){s.good++;s.score+=680;}
+  else {s.near++;s.score+=300;}
+  $("signal").textContent=(err<=36?"精准":err<=78?"良好":"擦线")+" "+err+" ms";
+  if(tail)return;
+  n.press=ms;
+  if(n.end>n.at)s.hold[n.lane]=n;
+  if(n.peer && n.peer.press!==undefined && ms-n.peer.press<=55){
+    s.links++;s.score+=240;$("signal").textContent="连结 +240";
+  }
+}
+function step(ms){
+  const s=state;
+  while(s.deadlines.length && s.deadlines[0][0]<=ms){
+    const [at,action,n]=s.deadlines.shift();
+    if(action===3){if(!n.closed)hit(n,at,true);continue;}
+    if(n.hit)continue;
+    if(action===0 && s.down[n.lane])flag(n);
+    if(action===1){n.hit=true;s.safe++;s.score+=200;}
+    if(action===2)hit(n,at,false);
+  }
+}
+function input(ms,i,down){
+  step(ms);
+  const s=state;
+  if(s.down[i]===down)return;
+  s.down[i]=down;
+  if(down){
+    const n=s.notes.find(n=>n.lane===i&&!n.hit&&Math.abs(ms-n.at)<=(n.red?100:120));
+    if(n){if(n.red)flag(n);else hit(n,ms,false);}
+    else if(ms>=1880&&ms<=9620){s.combo=0;$("signal").textContent="空按";}
+  }else if(s.hold[i])hit(s.hold[i],ms,true);
+}
+function update(now){
+  if(!active())return;
+  t=Math.max(t,Math.min(10000,Math.round(now-epoch)));
+  if(session==="demo")while(state.demo.length&&state.demo[0][0]<=t)input(...state.demo.shift());
+  step(t);
+  if(t<1880)$("signal").textContent="预备 "+Math.ceil((2000-t)/500);
+  if(t===10000){
+    const d=session==="demo";
+    session="over";
+    state.down.fill(false);
+    $("signal").textContent="到站";
+    $("result").textContent=(d?"演示 "+gap+" ms":"手动")+"　·　"+fmt(state.score)+" 分，最高连击 "+state.peak+"。"+(d?"与 "+(gap===56?55:56)+" ms 对照，每组双键连结差 240 分。":"按空格再试。");
+  }
+  refresh();draw(t);
+}
+function physical(i,id,on){
+  if(session!=="run")return;
+  update(performance.now());
+  if(session!=="run")return;
+  const set=pointers[i];if(on)set.add(id);else set.delete(id);
+  input(t,i,set.size!==0);
+  refresh();draw(t);
+}
+$("start").onclick=()=>start(false);$("demo").onclick=()=>start(true);$("reset").onclick=reset;
+for(const el of tabs)el.onclick=()=>{
+  gap=Number(el.dataset.gap);
+  tabs.forEach(k=>k.setAttribute("aria-pressed",String(k===el)));
+  start(true);
+};
+for(const kind of ["keydown","keyup"]){
+  window.addEventListener(kind,e=>{
+    if(e.altKey||e.metaKey||e.ctrlKey||e.repeat)return;
+    const i=["KeyD","KeyF","KeyJ","KeyK"].indexOf(e.code);
+    if(i>=0){e.preventDefault();physical(i,"key",kind==="keydown");}
+    if(e.code==="Space"){e.preventDefault();if(kind==="keydown")start(false);}
+    if(e.code==="Escape")reset();
+  });
+}
+pads.forEach((el,i)=>{
+  el.onpointerdown=e=>{e.preventDefault();el.setPointerCapture(e.pointerId);physical(i,e.pointerId,true);};
+  el.onlostpointercapture=e=>physical(i,e.pointerId,false);
+  el.oncontextmenu=e=>e.preventDefault();
+});
+window.addEventListener("blur",()=>{if(active())reset();});
+
+const c=$("stage").getContext("2d");
+c.scale(2,2);
+function box(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h);}
+function poly(a,color){
+  c.fillStyle=color;c.beginPath();for(let i=0;i<a.length;i+=2)c.lineTo(a[i],a[i+1]);c.closePath();c.fill();
+}
+function say(txt,x,y,size,col){
+  c.font="900 "+size+"px system-ui, sans-serif";c.textAlign="center";c.fillStyle=col;c.fillText(txt,x,y);
+}
+const x=(l,z)=>300+(l-1.5)*(57+75*z),y=z=>119+339*z;
+const pos=(tick,tm)=>{
+  const r=(tick-tm)/1700;
+  return (1-r)/(1+.64*Math.max(r,0));
+};
+function draw(ms){
+  const g=c.createLinearGradient(0,0,0,300);
+  g.addColorStop(0,"#211e46");g.addColorStop(.49,"#fa845f");g.addColorStop(1,"#191632");
+  box(0,0,600,512,g);
+  c.fillStyle="#ffe3a3";c.beginPath();c.arc(435,141,94,0,7);c.fill();
+  for(let n=0;n<62;n++){
+    const w=16+n%13,h=10+(n*19)%73;
+    box(n*11,190-h,w,h,"#814057");
+    if(n%6===0)box(n*11+7,159-h,1,40,"#814057");
+  }
+  for(let n=0;n<30;n++){
+    const h=52+n*43%82;
+    box(n*23,255-h,27,h,"#2a2343");
+    for(let j=0;j<3;j++)if((n+j)%4)box(n*23+4,264-h+11*j,14,3,"#f3996b");
+  }
+  box(0,255,600,260,"#10162a");
+  box(0,215,600,6,"#101733");box(0,203,600,4,"#211934");
+  const end=125+(ms/10000)*415;
+  box(0,164,end,36,"#fff3cf");box(0,170,end,14,"#202040");
+  box(0,189,end,4,"#ff7b4f");
+  for(let j=end-36;j>0;j-=31)box(j,172,12,9,"#79bbcc");
+  poly([end,164,end+37,164,end+94,193,end+91,200,end,200],"#fff3cf");
+  poly([end-4,169,end+32,169,end+57,183,end-4,183],"#211934");
+  box(0,0,600,5,"#354670");box(0,0,t*.06,5,"#ffd176");
+  say(session==="intro"?"07   /   NIGHT SERVICE":session==="over"?"END OF LINE":session==="demo"?"DEMO    /    "+gap+" ms":"LIVE    /    "+(t/1000).toFixed(2)+" s",300,36,16,"#fff4da");
+  poly([x(-.57,0),119,x(3.57,0),119,x(3.57,1.2),525,x(-.57,1.2),525],"#070c1e");
+  for(let i=0;i<4;i++){
+    poly([x(i-.48,0),119,x(i+.48,0),119,x(i+.48,1.2),525,x(i-.48,1.2),525],shades[i]+(state.down[i]?"66":"25"));
+  }
+  for(let i=0;i<24;i++){
+    const z=pos(i*500,ms);
+    if(z>=0 && z<=1)box(x(-.5,z),y(z),x(3.5,z)-x(-.5,z),i%4?1:2,i%4?"#d2e2ff40":"#fff7ceaa");
+  }
+  const notes=state.notes;
+  for(let j=notes.length-1;j>=0;j--){
+    const n=notes[j],i=n.lane,held=state.hold[i]===n;
+    if(n.at-ms>1700||n.hit&&!held)continue;
+    const z=held?1:pos(n.at,ms),xx=x(i,z),yy=y(z),w=23+31*z;
+    if(n.end>n.at){
+      const u=Math.max(0,Math.min(z,pos(n.end,ms)));
+      poly([x(i-.23,u),y(u),x(i+.23,u),y(u),x(i+.23,z),yy,x(i-.23,z),yy],shades[i]+"aa");
+      box(x(i-.26,u),y(u),x(i+.26,u)-x(i-.26,u),5,"#fffaea");
+    }
+    if(n.red){
+      poly([xx-w,yy,xx,yy-23,xx+w,yy,xx,yy+23],"#ff4266");
+      say("×",xx,yy+9,30,"#11162c");continue;
+    }
+    if(n.peer && n.peer.lane>i && !n.peer.hit)box(xx+w,yy,x(n.peer.lane,z)-xx-2*w,4,"#fffbda");
+    box(xx-w-2,yy-12,2*w+4,29,"#060b1b");
+    box(xx-w,yy-10,2*w,22,shades[i]);box(xx-w+4,yy-9,2*w-8,3,"#fffcdbbb");
+    say(n.peer?"●":n.end>n.at?"⌃":"−",xx,yy+7,15,"#101733");
+  }
+  box(36,456,528,4,"#fff7dc");
+  for(let i=0;i<4;i++)say("DFJK"[i],x(i,1),493,21,shades[i]);
+  if(session==="over"){
+    box(102,204,396,112,"#090e20eb");say("夜班到站",300,244,21,"#57eac1");
+    say(fmt(state.score)+" / 28,360",300,288,32,"#fff2d0");
+  }
+}
+function frame(now){if(active())update(now);requestAnimationFrame(frame);}
+reset();requestAnimationFrame(frame);
+</script></html>
