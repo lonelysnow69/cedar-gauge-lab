@@ -1,0 +1,9 @@
+id,title,delay,fold,limit,rows
+1,Wings,1,M,10,_a_b_/.*_*./A._.B
+2,Footlights,1,M,12,.._../...A*/_..*_/.Bba./.._..
+3,Trapdoor,2,M,16,_.._Bp/.**g.A/.b__a_/_.._..
+4,Paper sky,1,C,18,_**._/.._~./.B~../.a_b./_*.A_
+5,Interval,2,O,22,_.*_../..Bg../..__._/*p~_*./_aA_.b
+6,Carousel,2,C,26,_A._.__/.*b_.*./~_~g._./Bp*_a../__._.._
+7,Tightrope,3,O,26,_.B___/_.__.*/_p~g*_/..__*~/_Ab__a
+8,Moonrise,3,M,30,__*_AB_/_.b_~__/~.__.a_/_*~g.__/_*__p._
