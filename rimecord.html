@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>雪线双灯 · RIMECORD / 试玩序章</title>
+<style>
+*{box-sizing:border-box}body{color:#e6fbff;background:#051526;margin:0;font:15px/1.55 system-ui,'Microsoft YaHei',sans-serif}
+body:before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(80% 70% at 24% 20%,#104665,transparent 71%),linear-gradient(170deg,#091a32,#041225)}
+main{max-width:1210px;margin:auto;padding:20px 32px 28px}header,nav,.row,.status,.head,.spread{display:flex;align-items:center;gap:12px;justify-content:space-between}header{padding:7px 0 18px;border-bottom:1px solid #44718a6b}h1,h2,p{margin:0}h1{font-size:24px;letter-spacing:.08em}h2{font-size:21px}small,.stamp,.id,code,b{font-family:ui-monospace,Consolas,monospace}small,.stamp{color:#8de8e2;font-size:12px;letter-spacing:.12em}.stamp{display:block}.head{justify-content:flex-start}.mon{font-size:12px;letter-spacing:2px;color:#d1e8fe}.logo{width:42px;height:42px}
+button{font:inherit;cursor:pointer;border:1px solid #416582;background:#0e2840;border-radius:8px;color:#d8eeff;padding:9px 14px;transition:background .16s,border-color .16s;touch-action:manipulation}button[disabled]{cursor:default;opacity:.46}button:focus-visible,[role=button]:focus-visible{outline:3px solid #ffcf68;outline-offset:3px}button:hover:not([disabled]),button.on,button[aria-pressed=true]{background:#215677;border-color:#8ce9ec;color:#fff}button.gold,button.gold:hover:not([disabled]){background:#ffcf67;color:#182638;font-weight:700;border-color:#ffdc91}.smallBtn{font-size:13px;padding:7px 11px}.stage{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(320px,1fr);gap:26px;align-items:start;margin:21px 0 12px}
+.chart{border-radius:18px;overflow:hidden;background:#0c2740;border:1px solid #426783;box-shadow:0 16px 65px #07142458}
+#field{width:100%;display:block;user-select:none;touch-action:manipulation}.tile{cursor:pointer}.tile .top{stroke-width:1.35}.tile:hover .top,.tile.mark .top{stroke:#ffe695;stroke-width:3}.tile:focus-visible{outline:none}.tile:focus-visible .top{stroke:white;stroke-width:3}.art{pointer-events:none}.legend{display:flex;flex-wrap:wrap;column-gap:18px;gap:7px 17px;font-size:13px;padding:13px 20px 15px;justify-content:center;background:#0a2137;color:#bad4e6}.legend i{font-style:normal;margin-right:5px}
+aside{padding:2px 0}#mission{font-size:14px;color:#b4cbde;margin-top:6px;min-height:44px}.status{gap:14px;border-block:1px solid #365068;padding:12px 0 13px;margin:14px 0}.status div{color:#aac7d9;font-size:13px}.status b{display:block;font-size:24px;font-weight:500;line-height:1.25;color:#f6f8ed}.status div:nth-child(2) b,#score{color:#ffda7d}.status div:nth-child(3) b{color:#80ece6}
+.row{gap:8px}.row>*{flex:1}.crew{text-align:left;padding:10px 13px;display:flex;align-items:center;justify-content:space-between;gap:4px;white-space:nowrap}.crew span{font-size:13px;color:#b2c9d9}.crew.active{border-color:var(--tone);box-shadow:inset 0 -3px var(--tone);color:#fff;background:#152f49}.cue{background:#0b2237;border:1px solid #274963;border-radius:8px;padding:9px 12px;margin:13px 0;color:#9ddae2;min-height:64px;font-size:14px;display:flex;align-items:center}.cue.bad{color:#ffb7ab;border-color:#82485c}.pad{display:grid;grid-template-areas:'. north .' 'nw . ne' '. swap .' 'sw . se' '. south .';grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(5,28px);position:relative;align-items:center;gap:0 6px;width:54%;flex:none}.pad button{display:flex;gap:4px;align-items:center;justify-content:center;width:100%;height:39px;padding:1px 0;font-family:monospace;font-size:16px;font-weight:bold}.pad [data-act=swap]{font-size:12px;border-radius:20px;color:#c1eae9}.middle{gap:16px;margin:20px 0}.tools{display:grid;gap:9px}.tools button{text-align:left;padding:9px 12px;font-size:14px}.tools b{float:right;color:#83deda;font-weight:400}kbd{font:inherit;font-size:12px;color:#98b4ca;margin-left:6px}.proof{margin-top:18px;padding-top:12px;border-top:1px solid #365068}.proof code{font-size:17px;letter-spacing:.1em;color:#9ae4eb;word-break:break-all;display:block;min-height:27px}.proof p,details p,footer p{font-size:13px;color:#a5bfd3}.proof p{margin-top:5px}.foot{color:#92b1c5;font-size:13px;margin:6px 0 15px}details{border-top:1px solid #365068;padding:13px 0}summary{cursor:pointer;color:#c9e2ee;font-size:14px}details p{margin:9px 0;max-width:880px}footer{padding-top:6px}.id{font-size:12px;color:#87aabc}nav{gap:6px}nav button{padding:8px 11px;font:15px monospace}
+@media(max-width:900px){main{padding:13px 15px}.stage{grid-template-columns:minmax(0,1fr);max-width:665px;margin:15px auto;gap:14px}header{max-width:665px;margin:auto;flex-wrap:wrap;gap:10px}.spread{gap:6px}.mon{display:none}h1{font-size:19px}.logo{width:32px;height:32px}.head{gap:7px}nav button{font-size:14px}.status{margin-top:8px}.status b{font-size:21px}#mission{min-height:0}.pad{width:56%}details,footer{max-width:665px;margin:auto}}@media(max-width:530px){header nav{width:100%}header nav button{flex:1}.legend{gap:4px 10px;font-size:12px;padding:8px}.crew{font-size:14px;padding:10px}#mission{font-size:13px}.cue{margin:8px 0}.stamp{font-size:10px}.middle{gap:10px}.tools button{padding:10px 6px;font-size:13px}.tools b{font-size:12px}.row>button{padding-inline:7px}}
+</style>
+<main><header>
+<div class="head"><svg class="logo" viewBox="0 0 42 42"><path fill="none" stroke="#84e7eb" stroke-width="2" d="M2 21L12 4H30L40 21 30 38H12Z"/><path fill="#ffce6b" d="M21 0L26 16 42 21 26 26 21 42 16 26 0 21 16 16Z"/><circle cx="21" cy="21" r="5" fill="#112641"/></svg><div><div class="stamp">RIMECORD　/　FIELD TRIAL</div><h1>雪线双灯　<span class="mon">试玩序章</span></h1></div></div>
+<nav aria-label="选择地图"><small>SEED</small><button data-map="0">0523</button><button data-map="1">0538</button><button data-map="2">0000</button></nav></header>
+<div class="stage">
+<section class="chart"><svg viewBox="0 0 680 560" id="field" aria-label="37 格冰原。点相邻格移动，点角色切换领队"></svg>
+<div class="legend"><span><i style="color:#ff7863">▲</i>狐灯</span><span><i style="color:#6ee7f6">◆</i>鹦灯</span><span><i style="color:#ffc553">♦</i>琥珀</span><span><i style="color:#6ff1c9">✚</i>补给</span><span>ϟ 薄冰</span><span><i style="color:#ff7c8a">╳</i>火线</span><span>◎ 舱口</span></div></section>
+<aside>
+<div class="spread"><h2 id="title">两步之外</h2><span class="id" id="target"></span></div>
+<p id="mission"></p>
+<div class="status"><div>生命<b id="life"></b></div><div>余时<b id="time"></b></div><div>脉冲<b id="oil"></b></div><div>得分<b id="score"></b></div></div>
+<div class="row"><button class="crew" data-pilot="0" style="--tone:#ff9967">赤狐<span id="light0"></span></button><button class="crew" data-pilot="1" style="--tone:#60e1ee">海鹦<span id="light1"></span></button></div>
+<div class="cue" id="cue" role="status" aria-live="polite"></div>
+<div class="row middle"><div class="pad">
+<button data-move="0" style="grid-area:north" aria-label="北 W">↑ W</button><button data-move="1" style="grid-area:ne" aria-label="右上 E">↗ E</button><button data-move="2" style="grid-area:se" aria-label="右下 D">↘ D</button><button data-move="3" style="grid-area:south" aria-label="南 S">↓ S</button><button data-move="4" style="grid-area:sw" aria-label="左下 A">↙ A</button><button data-move="5" style="grid-area:nw" aria-label="左上 Q">↖ Q</button><button data-act="swap" style="grid-area:swap">换 X</button></div>
+<div class="tools"><button data-act="pulse">脉冲 <b>空格</b></button><button data-act="wait">等待 <b>F</b></button><button data-act="reset">重开 <b>R</b></button></div></div>
+<div class="row"><button data-act="undo">撤回一步</button><button data-act="step" class="gold">示范一步</button></div>
+<div class="proof"><div class="spread"><small>TRAIL / 路线</small><span class="id" id="rope"></span></div><code id="path"></code><p id="compare"></p></div>
+</aside></div>
+<details><summary>怎么玩 · 键位和计分</summary><p>赤狐点亮三角灯，海鹦点亮菱形灯。两灯都亮后，任一队员踏上舱口。六向键 W E D S A Q 顺时针从正北开始。按 X 换人，不耗回合。点相邻格或方向键前可悬停看结果。</p>
+<p>相距超过两格时，同伴会被拉近一格。离开薄冰会留下洞。移动后两人相距恰好两格，且同时挨着塔，即可绞断塔。空格可消耗 1 充能拆除相邻塔。红线会在结算后转动。F 原地等一拍。每回合最多受本层这一座塔的 1 点伤害。</p>
+<p>每盏灯 +30，琥珀 +25，补给 +6 并恢复生命和充能各 1，拆塔 +20。到舱口加 50 和每个剩余回合 3 分。示范是可超越的路线，不是最高分。撤回只在此练习页提供。</p>
+<p>路线码中 0 至 5 为狐，6 至 B 为海鹦，各自按上述六个方向依次编码。C 和 D 为狐、鹦脉冲，E 为等待。路线码与键盘按键分开。切换地图会重新开始。</p></details>
+<footer><p>离线单层试玩 · 三张地图取自完整 Unity 作品。此页以 SVG 和 JavaScript 复现第一层，重新绘制了画面。正式工程另含连续五层、营地装备、王塔、全种子路线与独立判题。页面不联网，不记录个人信息。</p></footer></main>
+<script>
+const maps=[{"s":523,"start":[20,26],"lamp":[2,34],"door":4,"t":24,"face":4,"spin":-1,"stone":[10,33,36],"thin":[12,16,23,28],"food":[6,7],"amber":[0,8,13],"tape":"555777705044","target":197},{"s":538,"start":[31,30],"lamp":[14,22],"door":2,"t":18,"face":2,"spin":1,"stone":[6,8,35],"thin":[7,23,24,26],"food":[4,11],"amber":[25,29,36],"tape":"4B447766BAAAA9","target":196},{"s":0,"start":[16,23],"lamp":[31,5],"door":8,"t":30,"face":4,"spin":-1,"stone":[15,21,25],"thin":[4,20,22,32],"food":[3,13],"amber":[0,2,36],"tape":"AAB23C234454","target":172}];
+const alphabet='0123456789ABCDE',dirKeys='WEDSAQ',coords=[],deltas=[[0,-1],[1,-1],[1,0],[0,1],[-1,1],[-1,0]];
+function radius(q,r){return Math.max(Math.abs(q),Math.abs(r),Math.abs(q+r))}
+for(let q=-3;q<=3;q++)for(let r=-3;r<=3;r++)if(radius(q,r)<=3)coords.push([q,r]);
+const neighbor=coords.map(([q,r])=>deltas.map(([a,b])=>coords.findIndex(([x,y])=>x===q+a&&y===r+b)));
+function gap(a,b){return radius(coords[a][0]-coords[b][0],coords[a][1]-coords[b][1])}
+function fresh(m){return {m,p:m.start.slice(),turn:0,oil:2,hp:7,score:0,light:0,phase:0,live:true,ice:[],amber:m.amber.slice(),food:m.food.slice()}}
+function rays(s){
+ const m=s.m,k=(m.face+s.turn*m.spin+60)%6,v=[];
+ if(s.live)for(let n=neighbor[m.t][k];n>=0&&!m.stone.includes(n);n=neighbor[n][k])v.push(n);
+ return v
+}
+function advance(before,a){
+ const s={...before,p:before.p.slice(),ice:before.ice.slice(),amber:before.amber.slice(),food:before.food.slice()},m=s.m;
+ const no=why=>({ok:false,s:before,why}),delta=[];
+ if(s.phase)return no('本层已结束，可以复盘或换图。');
+ if(!Number.isInteger(a)||a<0||a>14)return no('请选择一个有效操作。');
+ const wall=v=>v<0||m.stone.includes(v)||s.ice.includes(v)||(v===m.t&&s.live);
+ const leave=v=>{if(m.thin.includes(v)){s.ice.push(v);delta.push('沉冰 '+v)}};
+ function cut(){s.score+=20;s.live=false;delta.push('拆塔 +20')}
+ let pull=false;
+ if(a<12){
+  const j=a>=6?1:0,old=s.p[j],b=s.p[1-j],u=neighbor[old][a%6];
+  if(u===b)return no('同伴占据此格，先切换领队。');
+  if(wall(u))return no(u<0?'这里已到冰原边界。':s.ice.includes(u)?'薄冰已沉。':m.t===u?'塔还在，先尝试脉冲。':'岩石阻隔了这一步。');
+  leave(old);s.p[j]=u;
+  if(gap(u,b)>2){
+   let best=-1;
+   for(const v of neighbor[b])if(!wall(v)&&v!==u&&gap(u,v)<=2&&(best<0||gap(v,old)<gap(best,old)))best=v;
+   if(best<0)return no('绳索受阻，双方原地不动。');
+   leave(b);s.p[1-j]=best;pull=true;delta.unshift('牵引到 '+best)
+  }
+  if(s.live&&gap(...s.p)===2&&s.p.every(v=>gap(v,m.t)===1))cut();
+ }else if(a<14){
+  if(!s.live||!s.oil||gap(s.p[a-12],m.t)!==1)return no('没有相邻的活塔，充能不变。');
+  s.oil--;cut()
+ }else delta.push('等待');
+ for(let j=0;j<2;j++){
+  let v=s.p[j];
+  if(s.food.includes(v)){s.food.splice(s.food.indexOf(v),1);s.oil=Math.min(s.oil+1,5);s.hp=Math.min(s.hp+1,7);s.score+=6;delta.push('补给 +6')}
+  if(s.amber.includes(v)){s.amber.splice(s.amber.indexOf(v),1);s.score+=25;delta.push('琥珀 +25')}
+  if(m.lamp[j]===v&&!(s.light>>j&1)){s.light|=1<<j;s.score+=30;delta.push((j?'蓝':'红')+'灯 +30')}
+ }
+ const fire=rays(s);
+ if(s.p.some(v=>fire.includes(v))){s.hp--;delta.push('受击 −1')}
+ s.turn++;
+ if(!s.hp)s.phase=3;
+ else if(s.light===3&&s.p.includes(m.door)){s.phase=1;s.score+=50+3*(24-s.turn);delta.push('通过舱口')}
+ else if(s.turn>=24)s.phase=4;
+ return {ok:true,s,pull,why:delta.join('  ·  ')||'本步安全'}
+}
+const el=id=>document.getElementById(id),loc=i=>[340+coords[i][0]*68,280+(coords[i][0]+2*coords[i][1])*39];
+let idx=0,lead=0,trail='',game=fresh(maps[0]),undo=[];
+const mainText=['按 Q 捡琥珀。再按 Q 拉走同伴，或按 F 等一拍，比较火线的伤害。','在薄冰上试试赤狐 A、海鹦 Q、赤狐 A，看看有几块冰同时沉没。','舱口离狐灯很远。让海鹦开路，善用牵引节省回合。'];
+const desc=['两步之外','两块薄冰','折返航线'],pilots=['赤狐','海鹦'];
+const tile='M-43 0L-21.5-37H21.5L43 0 21.5 37H-21.5Z';
+const at=(v,shape,dy=0)=>{const [x,y]=loc(v);return '<g transform="translate('+x+' '+(y+dy)+')">'+shape+'</g>'};
+const symbol=(n,y=0,x=0)=>'<use href="#'+n+'" x="'+x+'" y="'+y+'"/>';
+const stars=Array.from({length:98},(_,i)=>'<circle cx="'+((i*179+37)%679)+'" cy="'+((i*i*337+97)%490)+'" r="'+(i%4*.33+.34)+'" fill="#dbffff" opacity="'+(.4+i%5*.13)+'"/>').join('');
+const back=`<defs>
+<linearGradient id="night" x2=".17" y2="1"><stop stop-color="#132645"/><stop offset=".6" stop-color="#13506a"/><stop offset="1" stop-color="#0a233f"/></linearGradient>
+<linearGradient id="ice" x1="0" y1=".12" x2=".8" y2=".85"><stop stop-color="#ecfff8"/><stop offset=".55" stop-color="#abe0eb"/><stop offset="1" stop-color="#83c1dc"/></linearGradient>
+<linearGradient id="thin" x1=".15" x2="1" y2="1"><stop stop-color="#4798b6"/><stop offset="1" stop-color="#317398"/></linearGradient>
+<linearGradient id="edge" x2=".1" y2="1"><stop stop-color="#49c4c4"/><stop offset="1" stop-color="#154b70"/></linearGradient>
+<radialGradient id="sun"><stop stop-color="#fff6ca" stop-opacity=".8"/><stop offset="1" stop-color="#ffd887" stop-opacity="0"/></radialGradient>
+<pattern id="danger" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(34)"><rect width="4" height="9" fill="#d54261" opacity=".27"/></pattern>
+<g id="fox"><path d="M-7 7Q-23 8-26-8Q-40 16-10 17" fill="#ff774a" stroke="#102744" stroke-width="3"/><path d="M-27-6L-22 2-29 3Z" fill="#fff4cb"/><path fill="#da4e38" stroke="#13253f" stroke-width="3" d="M-12 15L-9-4H9L12 15Z"/><path fill="#ff8d46" stroke="#13253f" stroke-linejoin="round" stroke-width="3" d="M-17-26L-4-18H6L18-26 16-5 0 7-16-5Z"/><path d="M-15-10L-6-7 0-2 7-8 15-10 14-3 0 5-12-3Z" fill="#fff4d8"/><path d="M-8-12v5M8-12v5M-2-1h4M-13 15h9M5 15h9" stroke="#102442" stroke-width="3.5"/><path d="M-9 5H9L20 11" fill="none" stroke="#ffd555" stroke-width="4"/></g>
+<g id="puff"><path fill="#142b49" stroke="#0a2440" stroke-width="3" d="M-15 10L-14-9Q-12-28 3-24Q19-22 15-3L16 9 8 16H-9Z"/><ellipse fill="#fff7dc" cx="3" cy="2" rx="11" ry="12"/><path d="M-10-7Q-9-19 0-12Q8-21 12-10V-3H-10Z" fill="#f4fdff"/><circle cx="5" cy="-11" r="2.8" fill="#19324f"/><path d="M7-8L22-4 7 1Z" fill="#ffab36" stroke="#592c2c" stroke-width="1.3"/><path d="M-11 15H-2M4 15H12" stroke="#eb7736" stroke-width="5"/><path d="M-14 0L10 2M-13 0L-22 6" stroke="#37dce9" stroke-width="5"/><path d="M-16-15Q-8-25 6-21L-1-30Z" fill="#5ce2eb" stroke="#14395c" stroke-width="2"/></g>
+<g id="spire"><path fill="#4e395b" stroke="#172441" stroke-width="3" d="M-20 11L-14-12-22-25 0-17 22-25 14-12 20 11 0 18Z"/><path d="M-17-14L0-6 17-14 0 7Z" fill="#e05364"/><path fill="#ffe087" stroke="#fb8277" stroke-width="3" d="M-8-6L0-13 8-6 0 1Z"/><circle cy="-6" r="3" fill="#7c203a"/><path stroke="#ff7e84" stroke-width="2" d="M-14 8H14"/></g>
+<g id="ore"><path d="M-11-6L-5-13H6L11-6 0 12Z" fill="#ffab36" stroke="#583345" stroke-width="2.5"/><path d="M-8-6L0-10 6-6 0-2Z" fill="#fff3b5"/></g>
+<g id="pack"><rect x="-12" y="-10" width="24" height="21" rx="4" fill="#0b886f" stroke="#163951" stroke-width="2.5"/><path d="M-7 0H7M0-7V7" stroke="#fff6d5" stroke-width="4"/></g>
+<g id="mount"><path d="M-25 12L-13-10-9-4 0-26 14-3 19-7 26 11 4 17Z" fill="#304565" stroke="#112741" stroke-width="2.5"/><path d="M-10-4L0-26 9-11 0-13-5-6Z" fill="#f5ffff"/><path d="M0-13L10 11 0 16Z" fill="#576e8a"/></g>
+</defs>
+<rect width="680" height="560" fill="url(#night)"/>
+<path d="M0 33Q121 136 232 65T680 48V114Q445 49 281 139T0 77Z" fill="#6fefcf" opacity=".1"/>
+<path d="M0 55Q140 157 234 90T680 63" stroke="#6fefcf" fill="none" opacity=".26"/>
+${stars}
+<circle cx="578" cy="89" r="87" fill="url(#sun)"/><circle cx="578" cy="89" r="36" fill="#ffefc1"/><path d="M0 386L70 263 94 275 144 178 245 308 385 321 516 223 570 288 631 181 680 237V455H0" fill="#152f53"/><path d="M116 231L144 178 169 210 145 205 142 217 137 209ZM600 236L631 181 668 224 640 211 630 218 626 201Z" fill="#5d89a3"/>
+<path d="M0 421L76 334 118 389 438 398 582 367 624 396 680 331V452H0" fill="#0d2844"/>
+<path d="M0 452H680V560H0Z" fill="#072038"/>
+<g fill="#71b9d3" opacity=".35">${Array.from({length:44},(_,i)=>'<rect x="'+i*227%674+'" y="'+(456+i*11%103)+'" width="'+(i%6*9+4)+'" height="1.4"/>').join('')}</g>`;
+function marker(v,s){
+ let m=s.m,p=[];
+ if(s.ice.includes(v))return '';
+ let occ=s.p.indexOf(v);
+ if(m.stone.includes(v))p.push(symbol('mount'));
+ if(m.thin.includes(v))p.push('<path d="M-24-22L-1-11-11-2 8 14 5 26M-11-2L-21 2M-1-11L20-9" fill="none" stroke="#173f67" stroke-width="3"/><path d="M-26-21L-3-11-13-2 6 14" fill="none" stroke="#a6eafa" stroke-width="1.7"/>');
+ if(s.live&&m.t===v)p.push(symbol('spire'));
+ if(s.food.includes(v))p.push(symbol('pack'));
+ if(s.amber.includes(v))p.push(symbol('ore'));
+ if(m.door===v){
+  p.push('<ellipse cy="1" rx="25" ry="15" fill="#112943" stroke="'+(s.light===3?'#ffcd56':'#447489')+'" stroke-width="4"/>');
+  p.push(s.light===3?'<path d="M-10-9V10M10-9V10M-10-4H10M-10 4H10" stroke="#ffdc76" stroke-width="4"/>':'<path d="M-7 0V-10a7 7 0 0114 0V0" fill="none" stroke="#16334c" stroke-width="5"/><rect x="-12" y="-6" width="24" height="15" rx="2.5" fill="#708798"/><path d="M0-2V5" stroke="#fff1be" stroke-width="4"/>')
+ }
+ let j=m.lamp.indexOf(v);
+ if(j>=0){
+  let color=j?'#148bbf':'#ef634a';
+  p.push('<ellipse rx="29" ry="20" fill="'+color+'" opacity=".22"/>');
+  p.push('<path stroke="#132643" stroke-width="3" fill="'+((s.light>>j)&1?'#ffdb59':color)+'" d="'+(j?'M0-22L17-4 0 14-17-4Z':'M0-22L18 12H-18Z')+'"/>');
+  if((s.light>>j)&1)p.push('<path fill="none" stroke="#144950" stroke-width="3.5" d="M-7-3L-2 2 8-8"/>')
+ }
+ if(occ<0)p.push('<text y="29" text-anchor="middle" font-size="10" font-family="monospace" fill="'+(m.thin.includes(v)?'#ddfcff':'#315371')+'">'+v+'</text>');
+ return p.join('')
+}
+function render(preview=-1){
+ const s=game,m=s.m,fire=rays(s),adj=neighbor[s.p[lead]],seen=advance(s,preview);
+ let base=back+'<g font-family="monospace" fill="#bef9ff"><text x="23" y="33" font-size="15" letter-spacing="2">CALF SOUND</text><text x="23" y="54" font-size="12">01 / '+('000'+m.s).slice(-4)+'</text></g>',art='',hints='';
+ for(let v=0;v<37;v++){
+  const gone=s.ice.includes(v),active=adj.indexOf(v)>=0&&advance(s,lead*6+adj.indexOf(v)).ok,focus=seen.ok&&seen.s.p.includes(v)&&!s.p.includes(v);
+  let fill=gone?'#082840':m.thin.includes(v)?'url(#thin)':fire.includes(v)?'#f5b8b0':'url(#ice)';
+  let mark=(!gone?'<path d="'+tile+'" fill="url(#edge)" transform="translate(0 7)"/>':'')+'<path class="top" d="'+tile+'" stroke="'+(gone?'#32617b':'#baf2ef')+'" fill="'+fill+'"/>';
+  if(fire.includes(v))mark+='<path d="'+tile+'" fill="url(#danger)"/>';
+  if(active)mark+='<path d="'+tile+'" fill="none" stroke="#137788" stroke-width="2" transform="scale(.86)" stroke-dasharray="5 3"/>';
+  if(focus)hints+=at(v,'<path d="'+tile+'" fill="#ffe484" fill-opacity=".25" stroke="#ffca61" stroke-width="5" transform="scale(.88)"/>');
+  base+=at(v,'<g class="tile" data-id="'+v+'"><title>格 '+v+'</title>'+mark+'</g>');
+  art+=at(v,marker(v,s),-2)
+ }
+ if(fire.length){
+  let path='M'+loc(m.t).join(' ')+'L'+loc(fire.at(-1)).join(' ');
+  art+='<path d="'+path+'" stroke="#aa2447" stroke-width="7" opacity=".6"/><path d="'+path+'" stroke="#ffdb93" stroke-width="2"/>'
+ }
+ const [x,y]=loc(s.p[0]),[xx,yy]=loc(s.p[1]),rope=`M${x} ${y+6}Q${(x+xx)/2} ${(y+yy)/2+19} ${xx} ${yy+6}`;
+ art+='<path d="'+rope+'" fill="none" stroke="#102843" stroke-width="7"/><path d="'+rope+'" fill="none" stroke="#ffd267" stroke-width="4" stroke-dasharray="7 2"/>';
+ for(let j=0;j<2;j++)art+=at(s.p[j],'<ellipse cy="10" rx="24" ry="10" stroke="'+(j===lead?'#ffdc60':'#1d6e88')+'" stroke-width="'+(j===lead?4:2)+'" fill="#234c66"/>'+symbol(j?'puff':'fox',-5)+(j===lead?'<path d="M-7 23H7L0 30Z" fill="#ffc54d" stroke="#79502f" stroke-width="1.5"/>':''));
+ if(seen.ok)for(let j=0;j<2;j++)if(seen.s.p[j]!==s.p[j])hints+=at(seen.s.p[j],'<g transform="translate(18 -17)"><circle r="12" fill="#102b46" stroke="#ffd268" stroke-width="2"/><text fill="#ffedb4" text-anchor="middle" font-size="12" y="4">'+(j?'鹦':'狐')+'</text></g>');
+ el('field').innerHTML=base+'<g class="art">'+art+hints+'</g>';
+}
+let last='',hover=-2;
+function status(v,bad=false){el('cue').textContent=v;el('cue').classList.toggle('bad',bad)}
+function show(note='',bad=false){
+ let s=game,m=s.m,phase=s.phase;hover=-2;
+ const done=phase===1,endText=done?'进入营地 · 本层完成':phase===3?'生命耗尽':phase===4?'余时耗尽':desc[idx];
+ el('title').textContent=endText;el('target').textContent='示范 '+m.target+' 分';
+ el('mission').textContent=done?'余时 '+(24-s.turn)+'，本层得分 '+s.score+'。换一张地图，或试着拿到更多琥珀。':phase?'按 R 原图重来。也可撤回最后一拍。':mainText[idx];
+ el('life').textContent=s.hp+'/7';el('time').textContent=24-s.turn;el('oil').textContent=s.oil;el('score').textContent=s.score;
+ el('path').textContent=trail||'—';el('rope').textContent='绳距 '+gap(...s.p)+' / 2';
+ el('compare').textContent=done?'已到舱口。完整游戏从这里开始选择新装备。':m.tape.startsWith(trail)?'按「示范一步」沿实测路线前进，可随时自己走。':'正在自由探索。撤回或重开即可恢复示范。';
+ document.querySelectorAll('[data-map]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.map===idx));
+ document.querySelectorAll('[data-pilot]').forEach(b=>{let j=+b.dataset.pilot;b.classList.toggle('active',j===lead);b.setAttribute('aria-pressed',j===lead);b.disabled=!!phase;el('light'+j).textContent=(j?'◆':'▲')+((s.light>>j)&1?' 已亮':' 未亮')});
+ document.querySelectorAll('[data-move],[data-act]').forEach(b=>{let u=b.dataset.act;b.disabled=u==='reset'?false:u==='undo'?!undo.length:u==='step'?!!phase||!m.tape.startsWith(trail):!!phase});
+ last=note||(phase?endText:'赤狐领队 · 选择虚线框内的邻格移动。');status(last,bad);render()
+}
+function openMap(n){idx=n;game=fresh(maps[n]);lead=0;trail='';undo=[];show()}
+function pilot(n){if(game.phase)return;lead=n;show(pilots[lead]+'领队 · 切换不耗回合。')}
+function perform(a){
+ const res=advance(game,a);
+ if(!res.ok){show(res.why,true);return}
+ undo.push({game,trail,lead});game=res.s;trail+=alphabet[a];if(a<14)lead=a<12?Math.floor(a/6):a-12;
+ show((game.phase===1?'到达营地　':'')+res.why)
+}
+function act(n){
+ if(n==='reset'){openMap(idx);return}
+ if(n==='undo'){if(undo.length){({game,trail,lead}=undo.pop());show('已撤回一拍 · '+pilots[lead]+'领队')}return}
+ if(game.phase)return;
+ if(n==='swap')pilot(1-lead);
+ if(n==='step'&&game.m.tape.startsWith(trail))perform(alphabet.indexOf(game.m.tape[trail.length]));
+ if(n==='pulse')perform(12+lead);if(n==='wait')perform(14)
+}
+function cell(v){
+ if(game.phase||v<0)return;
+ if(game.p.includes(v))return pilot(game.p.indexOf(v));
+ let k=neighbor[game.p[lead]].indexOf(v);
+ if(k<0)return show('只能移动一格。选虚线框中的位置，或切换领队。',true);
+ perform(k+lead*6)
+}
+function hit(e){
+ let r=el('field').getBoundingClientRect(),x=(e.clientX-r.left)*680/r.width,y=(e.clientY-r.top)*560/r.height;
+ return coords.findIndex((p,i)=>{let [cx,cy]=loc(i),a=Math.abs(x-cx),b=Math.abs(y-cy);return b<=37&&a+21.5*b/37<=43})
+}
+function preview(a){
+ if(a===hover||game.phase)return;hover=a;
+ if(a<0){status(last);render();return}
+ let z=advance(game,a);
+ status(z.ok?'预览  ·  '+z.why:z.why,!z.ok||z.s.hp<game.hp);render(a)
+}
+el('field').addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;let v=hit(e),k=neighbor[game.p[lead]].indexOf(v);preview(v<0||k<0||game.p.includes(v)?-1:lead*6+k)});
+el('field').addEventListener('pointerleave',()=>preview(-1));
+el('field').addEventListener('click',e=>cell(hit(e)));
+document.querySelectorAll('button').forEach(b=>{
+ b.addEventListener('click',()=>{
+  if(b.dataset.map!=null)openMap(+b.dataset.map);
+  else if(b.dataset.pilot!=null)pilot(+b.dataset.pilot);
+  else if(b.dataset.move!=null)perform(lead*6+Number(b.dataset.move));
+  else act(b.dataset.act)
+ });
+ b.addEventListener('pointerenter',e=>{if(e.pointerType==='touch'||b.disabled)return;
+  if(b.dataset.move!=null)preview(lead*6+Number(b.dataset.move));
+  else if(b.dataset.act==='pulse')preview(12+lead);else if(b.dataset.act==='wait')preview(14)
+ });
+ b.addEventListener('pointerleave',()=>{if(hover>=0)preview(-1)})
+});
+window.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
+ let key=e.key.toUpperCase(),i=dirKeys.indexOf(key);
+ if(i>=0){e.preventDefault();if(!game.phase)perform(6*lead+i);return}
+ let k=({'X':'swap','F':'wait',' ':'pulse','R':'reset','Z':'undo'})[key];
+ if(k){e.preventDefault();act(k)}
+});
+show();
+</script></html>
