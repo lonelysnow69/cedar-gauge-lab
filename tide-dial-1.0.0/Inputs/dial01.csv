@@ -1,0 +1,7 @@
+pier,clockwise_degrees,radius_px,half_span_degrees,lantern_bit,travel_degrees,phase_steps,tidal
+home,0,54,24,0,0,0,0
+almond,54,74,20,1,0,0,0
+crown,110,94,21,0,0,0,0
+amber,175,74,20,2,0,0,0
+jetty,242,54,23,0,0,0,0
+coral,299,74,21,4,0,0,0
