@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>琉璃盗影 · 第一间密室</title>
+<style>
+*{box-sizing:border-box}
+:root{--night:#090f1d;--a:#5ee7c4;--b:#ffd28e;--cream:#fff2cf;--muted:#a6b6c9;--line:#2b4055;--hot:#ff8b94;--card:#112133;--tab:#192e43;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+body{margin:0;color:var(--cream);background:radial-gradient(ellipse at 20% 12%,#14384260 5%,transparent 66%),radial-gradient(ellipse at 98% 72%,#44275a23,transparent 60%),#090f1d;min-height:100vh}
+h1,h2,p{margin:0}button,select{font:inherit;color:inherit;cursor:pointer;font-size:14px}
+button,select,.pill{background:var(--tab);border:1px solid #364d65;border-radius:9px;min-height:41px;padding:8px 14px;transition:.13s;touch-action:manipulation}
+select{color:var(--a);font-variant-numeric:tabular-nums}
+button:hover,select:hover{border-color:var(--b);background:#253e52}button:focus-visible,select:focus-visible,svg:focus-visible{outline:2px solid var(--b);outline-offset:3px}button:active{transform:scale(.97)}button[disabled]{opacity:.48;cursor:default}
+.gold,.gold:hover{background:linear-gradient(150deg,#ffdfa5,#ecaf60);color:#1c1f28;border:1px solid #ffde9f;font-weight:800;box-shadow:0 3px 0 #995836}
+#wrap{margin:auto;width:min(1224px,calc(100vw - 70px));padding:clamp(18px,3.3vh,38px) 0 22px}
+header,.row,nav,.brand,.toolbar,.item,footer,.label,.footLine{display:flex;align-items:center;gap:12px}
+header,.row,footer,.label{justify-content:space-between}
+header{padding:0 0 18px;border-bottom:1px solid var(--line)}
+.brand>svg{width:60px;height:60px}h1{font-family:"Songti SC","SimSun",serif;font-size:29px;letter-spacing:.13em;font-weight:800}
+.small,small,.eyebrow,.num,footer,code{font-family:Consolas,monospace;font-variant-numeric:tabular-nums}
+.small{color:var(--b);font-size:12px;letter-spacing:.26em;margin-top:3px}.mark{border:1px solid #48615f;color:var(--a);font-size:12px;letter-spacing:.1em;padding:6px 10px;border-radius:4px;margin-left:5px}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,28vw,352px);gap:24px;margin-top:21px}
+.toolbar{justify-content:space-between;padding:0 1px 13px}
+.eyebrow{color:var(--a);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+h2{font-size:20px;font-weight:700;letter-spacing:.11em}h2 span{font-size:14px;font-family:Georgia,serif;color:#95a5b7;font-weight:400;letter-spacing:.07em;margin-left:11px}
+#mode{border:1px solid #2d635d;border-radius:25px;min-height:30px;padding:5px 12px;background:#123835a8;display:flex;align-items:center;gap:7px;font-size:13px;color:var(--a)}
+#mode:before{content:'';width:8px;height:8px;background:currentColor;border-radius:50%;box-shadow:0 0 11px currentColor}
+#mode.changed{color:var(--b);background:#432f23;border-color:#765739}
+.board{border:1px solid #425369;border-radius:17px;background:linear-gradient(159deg,#1e3a4c,#111d2f 20%,#0a1428 85%,#182d43);position:relative;padding:9px;box-shadow:0 16px 48px #0004}
+#floor{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none;cursor:crosshair}
+#floor .glow{animation:glow 1.85s ease-in-out infinite alternate}
+#floor .halo{animation:halo 1.7s linear infinite;stroke-dasharray:6 6}
+@keyframes glow{to{opacity:.55}}@keyframes halo{to{stroke-dashoffset:-36}}
+aside{display:flex;flex-direction:column;gap:13px}
+section{min-width:0}
+.plate{border:1px solid var(--line);border-radius:17px;box-shadow:inset 0 1px #ffffff09;background:linear-gradient(125deg,#142638,#101c2d);padding:17px 19px}
+.label{color:var(--muted);font-size:13px}.label b{color:var(--cream);font-size:15px}.num{font-size:19px;color:var(--b)}
+#hp{display:flex;gap:4px;margin:15px 0;color:var(--hot);align-items:center}#hp svg{width:23px;max-width:10%;filter:drop-shadow(0 2px 3px #0002)}
+#hp span{font-size:15px;margin-left:auto;color:var(--cream)}
+.meter{background:#263d51;margin-top:9px;width:100%;border-radius:5px;height:7px;overflow:hidden}
+#wax{height:100%;background:linear-gradient(90deg,#cb8a41,#ffe39c);transition:width .22s}
+.gates{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:17px}
+.gate{background:#101b2d;border:1px solid #354252;border-radius:8px;text-align:center;font-size:13px;color:#c6d2df;padding:8px 2px}
+.gate.lit{color:var(--a);background:#10332f;border-color:#287761}
+.gate em{font-size:17px;font-style:normal;color:var(--b);vertical-align:-1px;margin-right:4px}.lit em{color:inherit}
+#tips{background:linear-gradient(115deg,#103433,#10282e);border-color:#255856;min-height:141px;display:flex;flex-direction:column;gap:9px;justify-content:center}
+#tips.alert{background:linear-gradient(115deg,#462430,#292135);border-color:#783d52}
+#infoTitle{font-size:18px;font-weight:700;line-height:1.45}
+#info{color:#c8d6df;line-height:1.6;font-size:14px}
+.link{border:none;font-size:12px;padding:1px 0 3px;color:#d2e8e6;background:transparent;min-height:20px;border-radius:0;border-bottom:1px dotted}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.actions button{display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:42px;padding:8px 12px}
+kbd{font-family:Consolas,monospace;color:#0d2025;font-size:14px;font-weight:800;min-width:24px;display:inline-block;text-align:center;border-radius:5px;line-height:24px;background:var(--a)}
+[data-k=F] kbd,[data-k=V] kbd{background:var(--b)}
+.actions button.focus{border-color:var(--b);box-shadow:0 0 0 2px #f6c78036;background:#352e28}
+.actions button.dim{color:#92a2b5}.actions button.dim kbd{background:#577087;color:#101a28}
+.ctrl{flex:auto;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.footLine{color:var(--muted);justify-content:space-between;margin-top:15px;line-height:1.6;font-size:13px;flex-wrap:wrap}
+.legend{display:flex;gap:15px}.legend span:first-child{color:#e9b4fa}.legend span:nth-child(2){color:var(--hot)}.legend span:last-child{color:var(--a)}
+.line{height:1px;background:var(--line)}
+#move{display:grid;justify-content:center;grid-template-columns:repeat(3,49px);gap:5px}
+#move button{padding:4px;line-height:1;font-size:22px;min-height:36px}.top{grid-column:2}.west{grid-column:1}
+#move button.focus{background:#f5bf75;color:#13263c;border-color:#ffd999}
+.secondary{font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:21px;padding-top:16px;font-size:12px;color:#899db1;line-height:1.6;gap:20px}
+#restart{padding:8px 12px}#undo{font-size:13px}
+dialog{color:var(--cream);background:linear-gradient(128deg,#132d40,#131f31);border:1px solid #506270;border-radius:22px;width:min(460px,92vw);padding:28px;box-shadow:0 22px 72px #000a;line-height:1.7}
+dialog::backdrop{background:#050919c9;backdrop-filter:blur(3px)}
+dialog p{color:#c2d4df;font-size:14px;margin-bottom:14px}
+dialog strong{color:#ffdc97}dialog h2{margin:8px 0 18px}
+dialog button{width:100%;margin-top:8px}
+#step{color:#82efd0;font-size:12px}
+#copy{font:13px Consolas,monospace;letter-spacing:.12em;color:#d8dff3;overflow-wrap:anywhere;margin-bottom:16px}
+[hidden]{display:none!important}
+@media(max-width:1020px){#wrap{width:calc(100% - 36px)}main{gap:16px;grid-template-columns:minmax(0,1fr) 292px}.mark{display:none}.plate{padding:13px 15px}#tips{min-height:124px}.ctrl{gap:11px}#hp{margin:10px 0}.gates{margin-top:12px}#move{grid-template-columns:repeat(3,47px)}h2 span{display:none}.actions button{padding:6px 9px}.footLine{justify-content:center}header{padding-bottom:12px}nav{gap:7px}#wrap{padding-top:17px}}
+@media(max-width:825px){main{grid-template-columns:1fr;margin-top:12px}aside{display:grid;grid-template-columns:1fr 1fr}.ctrl{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.ctrl>.line,.ctrl>.label{display:none}#move{align-self:center}.actions{align-items:center}#tips{min-height:0}.brand>svg{width:48px;height:48px}.board{padding:6px}.toolbar{padding-bottom:9px}h1{font-size:24px}.footLine{margin-top:9px}.small{font-size:11px}nav .hide{display:none}}
+@media(max-width:590px){#wrap{width:calc(100% - 22px);padding:11px 0}.brand{gap:5px}.brand>svg{width:36px;height:36px}.small{font-size:9px}h1{font-size:20px}h2{font-size:16px}nav{gap:5px}select,nav button,#restart{min-height:34px;font-size:12px;padding:6px}header{padding-bottom:10px}.toolbar{padding:0 3px 9px}#mode{min-height:24px;padding:4px 9px;font-size:12px}.footLine{font-size:12px;gap:2px}.legend{gap:17px}.plate{padding:11px 12px;border-radius:13px}aside{display:flex;gap:9px}#tips{order:-1;gap:3px}#infoTitle{font-size:16px}#info{font-size:13px}#hp{margin:8px 0}#hp svg{width:19px}.stats{display:grid;grid-template-columns:1.1fr 1fr;gap:7px 15px;align-items:center}#hp{grid-column:1;grid-row:2;margin:0;gap:2px}.meter{grid-row:2;grid-column:2;margin:0}.gates{grid-column:1/-1;margin-top:2px}.gate{padding:4px}.ctrl{grid-template-columns:1fr auto;gap:11px}.actions{gap:6px}.actions button{padding:7px 5px;gap:6px;justify-content:center;font-size:13px}.actions kbd{display:none}#move{grid-template-columns:repeat(3,40px);gap:3px}#move button{font-size:19px;min-height:39px}.board{padding:4px;border-radius:10px}footer{display:block;margin-top:12px}footer span{display:block}.mobileHide{display:none}.num{font-size:17px}}
+@media(min-width:826px) and (max-height:899px){
+#wrap{width:min(1224px,calc(100vw - 44px),max(918px,calc(135vh + 122px)));padding-top:12px}
+header{padding-bottom:10px}.brand>svg{width:46px;height:46px}h1{font-size:24px}.small{font-size:10px}
+main{gap:18px;margin-top:13px;grid-template-columns:minmax(0,1fr) 328px}
+.toolbar{padding-bottom:8px}.footLine{margin-top:8px;gap:8px;font-size:12px}
+.plate{padding:13px 15px}aside{gap:10px}#hp{margin:10px 0}.gates{margin-top:12px}.gate{padding:6px 3px}#tips{min-height:124px;gap:6px}
+.ctrl{gap:10px}.actions button{min-height:39px;padding:6px 10px}
+#move{grid-template-columns:repeat(3,46px)}
+#move button{min-height:33px;font-size:19px}footer{margin-top:14px;padding-top:12px}}
+@media(max-width:590px){.footLine{justify-content:center;flex-direction:column;gap:1px;margin-top:6px}.footLine>span{color:#b8c8d7}.legend{gap:24px}.label{gap:6px}.stats{gap:7px 12px}}
+@media(max-width:374px){h1{font-size:18px}.brand>svg{width:30px;height:30px}.brand .small{letter-spacing:.16em}#move{grid-template-columns:repeat(3,36px)}.actions button{font-size:12px}#restart{padding:3px}.num{font-size:15px}.label b{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"><defs>
+<g id="slate" stroke="#526885" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6">
+<path d="M16 34 32 18 48 34 32 50Z" stroke="#596484"/><path d="M21 32 32 22 43 32" stroke-width="1"/>
+</g>
+<g id="pillar" stroke="#94b8ce" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6">
+<path fill="#506887" d="M12 11H52V46L44 53H18L12 46Z"/><path fill="#1b2940" d="M18 17H46V40H18Z"/><path d="M32 21 41 29 32 37 23 29Z"/>
+</g>
+<g id="gate" stroke="#f1bc6d" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6">
+<path d="M13 53V27Q14 15 32 8 50 15 51 27V53H13ZM20 53V27L32 16 44 27V53"/><path d="M32 30 38 36 32 42 26 36Z" fill="#f6cd85"/>
+</g>
+<g id="eye" stroke="#deabff" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6">
+<circle cx="32" cy="32" r="22"/><path d="M10 32Q32 4 54 32 32 60 10 32Z"/><path d="M32 22 37 32 32 42 27 32Z" fill="#dbabff"/>
+</g>
+<g id="mirror-a" stroke="#60e5cd" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6">
+<circle cx="32" cy="32" r="20"/><path d="M12 52 52 12" stroke-width="7"/><path d="M20 16 16 20"/>
+</g>
+<g id="mirror-b" stroke="#60e5cd" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6">
+<circle cx="32" cy="32" r="20"/><path d="M12 12 52 52" stroke-width="7"/><path d="M48 20 44 16"/>
+</g>
+<g id="socket" stroke="#69f6d2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6">
+<circle cx="32" cy="32" r="20"/><path d="M32 15 36 27 48 32 36 37 32 49 28 37 16 32 28 27Z" fill="#52ecc9"/>
+</g>
+<g id="lamp" stroke="#9be6ff" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6">
+<path d="M12 18 23 8H44L54 18V46L44 56H23L12 46Z"/><path d="M23 19 46 32 23 45Z" fill="#91e5ff"/>
+</g>
+<g id="thief" stroke="#fae0ad" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6">
+<path d="M14 10 27 18H37L50 10 48 41 32 52 16 41Z" fill="#fff0cd"/><path d="M13 46 20 44 32 52 46 44 51 48 32 58Z" fill="#ef5970" stroke="#ef5970"/><path d="M17 25 30 30 25 35 19 33 17 25 M47 25 34 30 39 35 45 33 47 25M30 39H34L32 41Z" fill="#13213b" stroke="#13213b"/>
+</g>
+<g id="twin" stroke="#75ede5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6">
+<path d="M14 10 27 18H37L50 10 48 41 32 52 16 41Z"/><path d="M17 25 30 30 25 35 19 33ZM47 25 34 30 39 35 45 33ZM30 39H34L32 41ZM16 46 32 57 48 46"/>
+</g>
+<g id="hound" stroke="#ff778b" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6">
+<path d="M11 11 24 21H40L53 11 48 37 36 52H28L16 37Z" fill="#8a2847"/><path d="M17 27 27 34M47 27 37 34M25 38 32 45 39 38Z" stroke="#ffdfae"/>
+</g>
+<g id="claws" stroke="#ff788a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6">
+<path d="M18 18 46 46M46 18 18 46M32 13V8M32 51V56M8 32H13M51 32H56"/>
+</g>
+<g id="shard" stroke="#71efcc" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6">
+<path d="M32 7 49 31 32 57 15 31Z" fill="#127668"/><path d="M32 13 39 31 32 49 25 31Z" fill="#75ffdf"/><path d="M15 31H49"/>
+</g>
+<g id="bottle" stroke="#ff8a98" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6">
+<path d="M23 10H41V16H23Z M26 16V24L16 33V47L22 53H42L48 47V33L38 24V16"/><path d="M23 39H41 M32 30V48" stroke-width="5"/>
+</g>
+<g id="wax" stroke="#f7c977" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6">
+<path d="M32 6C31 14 18 21 26 28Q32 35 39 27 45 21 32 6Z" fill="#ffc877"/><path d="M22 55V35H42V55H22ZM23 39H30V45H36V39H41"/>
+</g>
+<g id="relic" stroke="#ffca75" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6">
+<path d="M12 23 24 30 32 12 40 30 52 23 47 46H17Z M18 52H46 M29 37 32 34 35 37 32 40Z"/>
+</g>
+<linearGradient id="stone" x2="0" y2="1"><stop stop-color="#395b6a"/><stop offset="1" stop-color="#1e374b"/></linearGradient>
+<linearGradient id="barrier" x2="0" y2="1"><stop stop-color="#23374a"/><stop offset="1" stop-color="#101c31"/></linearGradient>
+<radialGradient id="ember"><stop stop-color="#fec76c" stop-opacity=".5"/><stop offset="1" stop-color="#ffbb56" stop-opacity="0"/></radialGradient>
+<radialGradient id="jade"><stop stop-color="#60f4cb" stop-opacity=".45"/><stop offset="1" stop-color="#60f4cb" stop-opacity="0"/></radialGradient>
+<g id="blank"><rect x="1" y="1" width="62" height="62" rx="8" fill="url(#stone)"/><path d="M8 2H55L61 9" fill="none" stroke="#538090" opacity=".6"/><path d="M2 54 8 61H55L61 54" stroke="#10253b" stroke-width="2" fill="none"/></g>
+<g id="frame"><rect x="1" y="1" width="62" height="62" rx="7" fill="url(#barrier)" stroke="#415265"/><path stroke="#3c5169" stroke-width="2" fill="none" d="M10 32 32 10 54 32 32 54Z"/><circle cx="32" cy="32" r="3" fill="#7893a9"/></g>
+<g id="solid"><rect x="1" y="1" width="62" height="62" rx="7" fill="#111c32"/><rect x="3" y="1" width="58" height="53" rx="7" fill="#738ea0" stroke="#a9bcca"/><path d="M5 53H59L55 59H9Z" fill="#405369"/><use href="#pillar"/></g>
+<g id="cat"><circle cx="32" cy="32" r="29" fill="#101d2f" stroke="#ffda94" stroke-width="2"/><use href="#thief"/><path d="M32 17 36 24 32 28 28 24Z" fill="#49cbad"/></g>
+<g id="ward"><path d="M8 54V19L20 6H44L56 19V54Z" fill="#112238"/><use href="#gate"/></g>
+</defs></svg><div id="wrap">
+<header>
+<div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 1 61 17V47L32 63 3 47V17Z" fill="#17253e" stroke="#c78f57"/><use href="#thief"/></svg>
+<div><h1>琉璃盗影</h1><div class="small">SABLEGLASS</div></div><div class="mark">单层试玩</div></div>
+<nav><select id="choose" aria-label="挑选地图"><option value="0">引导 1477</option><option value="1">初试 1537</option><option value="2">险门 0090</option><option value="3">药瓶 0058</option><option value="4">边界 4096</option></select>
+<button id="help">规则</button><button id="restart" aria-label="重新开始">↻<span class="hide"> 重来</span></button></nav>
+</header>
+<main>
+<section><div class="toolbar"><h2>潮汐礼拜堂<span>THE TIDAL NAVE</span></h2><div id="mode">预告下一拍</div></div>
+<div class="board"><svg viewBox="0 0 960 704" id="floor" role="group" tabindex="0" aria-label="密室棋盘，使用方向键或点击相邻格移动"></svg></div>
+<div class="footLine"><div class="legend"><span>✧ 光线 −1</span><span>× 守卫 −2</span><span>◇ 碎片 +30</span></div><span>方向键移动 · 点击自己等待</span></div>
+</section>
+<aside>
+<div class="plate stats"><div class="label"><b id="beat">第 0 拍</b><span class="num" id="points"></span></div>
+<div id="hp" aria-live="polite"></div>
+<div class="label">剩余烛火<span id="waxLabel"></span></div>
+<div class="meter"><div id="wax"></div></div>
+<div class="gates"><div class="gate" id="left"></div><div class="gate" id="right"></div></div></div>
+<div id="tips" class="plate" role="status"><div class="label"><span id="step"></span><button class="link" id="assist"></button></div>
+<div id="infoTitle"></div><p id="info"></p></div>
+<div class="plate ctrl">
+<div class="label"><b>行动</b><button class="link" id="undo" title="本演示可以悔步，正式局无法撤回">撤回一步</button></div>
+<div class="actions"><button data-k="F"><kbd>F</kbd>转镜</button><button data-k="X" id="swap"><kbd>X</kbd><span>换位</span></button><button data-k="."><kbd>·</kbd>等待</button><button data-k="V"><kbd>V</kbd><span>试转</span></button></div>
+<div class="line"></div>
+<div id="move"><button class="top" data-k="N" aria-label="向上">↑</button><button class="west" data-k="W" aria-label="向左">←</button><button data-k="S" aria-label="向下">↓</button><button data-k="E" aria-label="向右">→</button></div>
+</div>
+</aside></main>
+<footer><span>基于 Unity 原作的独立网页试玩 · 5 张首层地图 · 演示可撤回</span><span>完整工程　4 层　/　4,096 种子　/　6 件遗物</span></footer>
+</div>
+<dialog id="rules"><span class="eyebrow">THE THIEF'S NOTES</span><h2>让光替你开门</h2>
+<p><strong>目标</strong>　走到左右两面圆镜上或旁边，按 F 改变光线，使它们射向金色与青色的外墙锁。两锁亮起后抵达最北面的拱门。第一层可自由收集碎片。</p>
+<p><strong>预判</strong>　光线和红叉显示下一拍的危险。每步先取物再扣血。多束光只扣 1 点，镜子自身免光。被照到的石像本拍休眠，醒着时攻击自身和四邻。喝一瓶药回 2 点。烛火用尽后每拍多扣 1 点。</p>
+<p><strong>换位</strong>　按 X 和镜像位置互换，落地当拍免光，之后须再行动四拍。不能在中线或对侧是墙时交换。V 试转不耗一拍。按 R 重新开始，Z 撤回。</p>
+<p>此为单层练习。按方向键、WASD 或下方方向按钮移动，空格等待，H 查看规则。</p>
+<button class="gold" id="back">回到密室</button></dialog>
+<dialog id="end"><span class="eyebrow" id="outClass"></span><h2 id="outcome"></h2><p id="result"></p><div id="copy"></div><button id="again" class="gold">重玩本层</button><button id="rewind">撤回最后一步</button><button id="next">下一张地图</button></dialog>
+<script>
+'use strict';
+const maps=["1477|1|7|-1|10|12|################.a.#..D..#...##..........b..##...#.#...+...##.###.........##...#..O......##..#..#...#...#!....L...R....!#....c......d.##..#...@......######*###*#####","1537|1|5|-1|12|16|####*############.#.a.D......##.............##..#.#......#b##..#.#...#.R..!!...L..O....#.##.#.....+.....###............##..........d..##....#c@......############*###","90|1|2|-1|9|17|####*###########......D......##a......b.....###.#.#....R...!!...L......#.###.....#O#.....##.....#....#..##.........d.#.##............+###..c#.@......###########*####","58|1|0|-1|7|0|#########*######.#.#..D......##.........b...##.....#.......##...a....R....!#.....#O#.#...#!.cL....+.#...###...#....#...##.............##.#..#.@.d....####*###########","4096|1|0|1|6|7|################.a...+D..#.#.##.............##.......b....##!...L......#.###....#.O.....####.......R....!#....#...d.#.###...c.........##......@...#..#####*####*#####"];
+const lesson="WNNFXFNNNWNNN";
+function chamber(index){
+ const [seed,,phase,spin,offset,,tiles]=maps[index].split('|'),mirrors=['L','R'].map(k=>tiles.indexOf(k));
+ const column=p=>p%15,row=p=>Math.floor(p/15),open=p=>'#O!*'.indexOf(tiles[p])<0;
+ const goal=mirrors.map(p=>tiles[column(p)]==='*'),lamp=mirrors.map((p,j)=>row(p)*15+14*j);
+ const items=Array.from('abcd+').map(x=>tiles.indexOf(x));
+ function light(mask,time){
+    const rays=[],bright=new Set(),trace=(start,d,kind)=>{
+        let v=start,line=[start];const seen=new Set();
+        for(let i=0;i<400;i++){
+           v+=[-15,-14,1,16,15,14,-1,-16][d];line.push(v);
+           if(!open(v))break;
+           const j=mirrors.indexOf(v);if(j<0){bright.add(v);continue}
+           if(seen.has(v*8+d))break;seen.add(v*8+d);
+           const north=goal[j]===Boolean(mask&(1<<j));
+           d=((north===(j===0)?10:14)-d)&7;
+        }
+        rays.push({line,kind});
+    };
+    trace(lamp[0],2,0);trace(lamp[1],6,1);trace(82,(Number(phase)+Number(spin)*time)&7,2);
+    let z=(Number(offset)+time)%20,watch=32+Math.min(z,20-z);
+    let awake=!bright.has(watch),red=new Set(awake?[watch,watch-15,watch+15,watch-1,watch+1].filter(open):[]);
+    return {rays,bright,red,watch,awake};
+ }
+ return {seed:Number(seed),goal,lamp,mirrors,items,tiles,open,light};
+}
+const col=v=>v%15,ry=v=>Math.floor(v/15),twin=v=>v+14-2*col(v),dist=(a,b)=>Math.abs(col(a)-col(b))+Math.abs(ry(a)-ry(b));
+const make=()=>({p:142,hp:7,score:0,taken:0,cd:0,t:0,mask:0,done:0,log:'',loss:0,gain:0,gems:0});
+const near=(b,s)=>b.mirrors.findIndex(p=>dist(p,s.p)<=1);
+function step(b,s,k){
+ const fail=(why)=>({ok:false,why});
+ if(s.done)return fail('此局已结算');
+ let q={...s},text='',note='',heal=0;
+ if(k==='X'){
+   if(s.cd>0)return fail('还需行动 '+s.cd+' 拍');
+   if(twin(s.p)===s.p)return fail('站在中线，无法换位');
+   if(!b.open(twin(s.p)))return fail('倒影落在墙里');
+   q.p=twin(s.p);q.cd=4;text='已与倒影交换';note='这一拍落地免光，守卫仍能伤害你。';
+ }else{
+   if(k==='F'){
+     let j=near(b,s);if(j<0)return fail('靠近一面圆镜才能转动');
+     q.mask^=1<<j;text=(j===0?'西镜':'东镜')+'已转动';
+   }else if('NESW.'.includes(k)&&k.length===1){
+     q.p+=[-15,1,15,-1,0]['NESW.'.indexOf(k)];if(!b.open(q.p))return fail('前面是石墙');
+   }else return fail('未知方向');
+   q.cd=Math.max(0,s.cd-1);
+ }
+ q.t++;q.log+=k;
+ const item=b.items.indexOf(q.p);
+ if(item>=0&&!(q.taken&1<<item)&&(item!==4||q.hp<7)){
+   q.taken|=1<<item;
+   if(item===4){heal=Math.min(2,7-q.hp);q.hp+=heal;q.gain+=heal;text='药瓶恢复了 '+heal+' 点生命'}
+   else{q.score+=30;q.gems++;text='拾到一枚碎片，得 30 分'}
+ }
+ const danger=b.light(q.mask,q.t),lost=Number(danger.bright.has(q.p)&&k!=='X')+2*Number(danger.red.has(q.p))+Number(q.t>36);
+ let reasons=[];if(danger.bright.has(q.p)&&k!=='X')reasons.push('光线 −1');if(danger.red.has(q.p))reasons.push('守卫 −2');if(q.t>36)reasons.push('烛尽 −1');
+ q.loss+=Math.min(q.hp,lost);q.hp=Math.max(0,q.hp-lost);
+ if(lost){text=reasons.join('，');note=heal?'药瓶先回 '+heal+' 点生命，再结算本次伤害。':'避开光线和红叉。镜面上安全，但要提防守卫。'}
+ if(!q.hp)q.done=2;
+ else if(q.p===22&&q.mask===3){q.done=1;q.score+=120+3*Math.max(0,36-q.t)}
+ if(!text)text=q.mask===3?'拱门已开，向北走':near(b,q)>=0?'已靠近镜子，按 F 翻转':'寻找两面圆镜';
+ if(!note)note=q.mask===3?'双锁已亮。保持生命值大于零，抵达北面的拱门。':q.t>=36?'烛火耗尽，每次行动将额外损失 1 点生命。':'照亮两枚外墙上的锁，让北门解除封印。';
+ return {ok:true,s:q,text,note,lost};
+}
+const $=id=>document.getElementById(id);
+let b,s,saved=[],index=0,alt=false,coach=true,notice=null;
+const use=(id,p,style='')=>'<use href="#'+id+'" x="'+col(p)*64+'" y="'+ry(p)*64+'" '+style+'/>';
+function render(){
+ const j=near(b,s),m=alt&&j>=0?s.mask^1<<j:s.mask,forecast=b.light(m,s.t+1);
+ const next=coach?lesson[s.t]:'';
+ let cells='',details='',warnings='',figures='';
+ const at=(p,html)=>'<g transform="translate('+col(p)*64+' '+ry(p)*64+')">'+html+'</g>';
+ const circle=(x,r,c,extra='')=>'<circle cx="32" cy="32" fill="'+x+'" r="'+r+'" stroke="'+c+'" '+extra+'/>';
+ for(let p=0;p<165;p++){
+    let g=b.tiles[p],edge=col(p)===0||ry(p)===0||col(p)===14||ry(p)===10;
+    cells+=use(edge?'frame':g==='#'?'solid':'blank',p);
+    if(g==='.'&&(p*7+b.seed)%5===0)cells+=use('slate',p,'opacity=".44"');
+    if(g==='O')details+=at(p,circle('#261c3c',28,'#c28ee4'))+use('eye',p);
+    if(g==='D'){
+       details+=use('ward',p,m===3?'style="filter:drop-shadow(0 0 5px #83fdd1)"':'');
+       if(m===3)details+=at(p,'<path d="M22 51V28L32 18 42 28V51Z" fill="#60f5d0"/><path d="M32 41V28M24 34 32 26 40 34" stroke="#142f34" stroke-width="3" fill="none"/>');
+    }
+    if(g==='!')details+=use('lamp',p,col(p)>7?'':'style="filter:hue-rotate(200deg)"');
+    if(g==='*'){
+        let on=Boolean(m&(col(p)<7?1:2));
+        details+=at(p,circle(on?'#104d42':'#101a30',27,on?'#65f3ce':'#dfa968')+(on?'':'<path d="M32 20 41 32 32 44 23 32Z" stroke="#e2bb88" stroke-width="2.5" fill="none"/>'));
+        if(on)details+=use('socket',p,'class="glow"');
+    }
+    if(forecast.red.has(p)){
+       warnings+=at(p,'<rect x="3" y="3" width="58" height="58" rx="7" fill="#822138" fill-opacity=".65" stroke="#ee6774" stroke-width="2"/>')+use('claws',p,'opacity=".65"');
+    }
+ }
+ const rays=forecast.rays.map(({line,kind})=>{
+    let points=line.map(p=>(32+64*col(p))+','+(32+64*ry(p))).join(' '),c=['#ffd282','#99ddfc','#eda8ff'][kind];
+    return '<polyline fill="none" points="'+points+'" stroke="'+c+'" stroke-width="14" opacity=".19"/><polyline fill="none" points="'+points+'" stroke="'+c+'" stroke-width="4"/><polyline fill="none" points="'+points+'" stroke="white" stroke-width="1.2" opacity=".7"/>';
+ }).join('');
+ b.mirrors.forEach((p,i)=>{
+    let slash=(Boolean(m&1<<i)===b.goal[i])===(i===0);
+    details+=at(p,circle('#10172b',25,m&1<<i?'#5fe6c4':'#e0b773','stroke-width="2"'))+use(slash?'mirror-a':'mirror-b',p);
+ });
+ b.items.forEach((p,i)=>{
+    if(!(s.taken&1<<i)){
+      let overlapped=s.p===p||forecast.watch===p;
+      details+=at(p,'<g '+(overlapped?'transform="translate(0 40) scale(.4)"':'transform="translate(6 6) scale(.81)"')+'><circle cx="32" cy="32" r="31" fill="url(#jade)"/><use href="#'+(i===4?'bottle':'shard')+'"/></g>');
+    }
+ });
+ figures+=use('hound',forecast.watch,forecast.awake?'':'style="filter:grayscale(1)" opacity=".72"');
+ if(!alt&&s.cd===0&&s.p!==twin(s.p)&&b.open(twin(s.p))){
+    figures+=at(twin(s.p),circle('url(#jade)',26,'#64f5d1','stroke-dasharray="4 4" stroke-width="2.5"'));
+    if(!b.items.includes(twin(s.p))&&!b.mirrors.includes(twin(s.p))&&twin(s.p)!==forecast.watch)figures+=use('twin',twin(s.p),'opacity=".77"');
+    figures+=at(twin(s.p),'<path stroke="#abffe7" stroke-width="3.5" d="M48 49 58 59M58 49 48 59"/>');
+ }
+ figures+=at(s.p,circle('url(#ember)',52,'none','class="glow"'))+use('cat',s.p);
+ if(!alt&&!s.done){
+   ['N','E','S','W'].forEach((k,i)=>{
+     let probe=step(b,s,k);if(!probe.ok)return;
+     figures+=at(s.p,'<path transform="rotate('+i*90+' 32 32)" d="M22 2 32 -8 42 2Z" fill="'+(probe.lost?'#ff8088':'#87ffdc')+'" stroke="#132538" stroke-width="2"/>');
+   })
+ }
+ if(next&&!alt){
+   let target=step(b,s,next);
+   if(target.ok)figures+=at(target.s.p,circle('none',30,'#ffe393','class="halo" stroke-width="4.5"'));
+ }
+ $('floor').innerHTML=cells+warnings+rays+details+figures;
+ $('beat').textContent='第 '+s.t+' 拍';
+ $('points').textContent=s.score+' 分';
+ $('hp').innerHTML=Array.from({length:7},(_,i)=>'<svg viewBox="0 0 24 23"><path d="M12 21 1 9V5L5 1H9L12 4L15 1H19L23 5V9Z" fill="'+(i<s.hp?'#ee627e':'#35495b')+'"/><path d="M3 8V6L6 3H9L11 6" fill="'+(i<s.hp?'#ffa097':'#536579')+'"/></svg>').join('')+'<span>'+s.hp+' / 7</span>';
+ $('waxLabel').textContent=Math.max(0,36-s.t)+' / 36';
+ $('wax').style.width=Math.max(0,36-s.t)/36*100+'%';
+ ['left','right'].forEach((k,i)=>{
+    let z=m&(1<<i);$(k).className='gate'+(z?' lit':'');
+    $(k).innerHTML='<em>'+(z?'✦':'◇')+'</em>'+(i?'东':'西')+'锁 · '+(z?'已亮':'未亮');
+ });
+ $('mode').textContent=alt?'转镜后的预告':'预告下一拍';
+ $('mode').className=alt?'changed':'';
+ $('swap').querySelector('span').textContent=s.cd?s.cd+' 拍':'换位';
+ $('undo').disabled=!saved.length;
+ document.querySelectorAll('[data-k]').forEach(button=>{
+    let k=button.dataset.k;button.classList.toggle('focus',alt?k==='V':k===next);
+    button.classList.toggle('dim',k==='V'?j<0:!step(b,s,k).ok);
+    if(k==='V')button.querySelector('span').textContent=alt?'返回':'试转';
+ });
+ $('tips').classList.toggle('alert',Boolean(notice&&notice.lost)&&!alt);
+ $('assist').textContent=coach?'自由试玩':'重进引导';
+ $('step').textContent=coach?'教学 · '+Math.min(13,s.t+1)+' / 13':'第 1 层  ·  碎片 '+s.gems+' / 4';
+ let prompt=notice||{text:'点亮两锁，走向北门',note:'靠近圆镜后用 F 转镜。换位可以穿越光线。'};
+ if(coach&&next&&!prompt.error){
+   prompt={text:({W:'← 向左一格',N:'↑ 向上一格',F:'按 F 转动'+(s.mask?'东镜':'西镜'),X:'按 X 与倒影换位'})[next],
+    note:next==='F'?'镜子紧挨着你。先按 V 试转，观察光会射向哪一枚锁。':next==='X'?'现在换位就能到另一面镜子旁边。落地这拍免光伤。':s.mask===3?'两枚锁都已点亮。沿金色圆环向北门撤离。':'点金色圆环所在的地砖，或用方向键前进。'}
+ }
+ if(alt)prompt={text:'这是翻镜后的光路',note:'此时还没有行动。再按 V 返回，或按 F 确认转镜。'};
+ $('infoTitle').textContent=prompt.text;$('info').textContent=prompt.note;
+}
+function start(n,teach=n===0){
+ index=n;$('choose').value=String(n);coach=teach;b=chamber(index);s=make();alt=false;saved=[];notice=null;render();
+}
+function undo(){
+ if(!saved.length)return;
+ s=saved.pop();notice=null;alt=false;render();
+}
+function reject(text){
+ notice={text,note:coach?'使用金色提示的动作，或点击“自由试玩”。本次不计拍。':'这次没有消耗烛火。选一块相邻地砖，或按 H 查看规则。',error:true,lost:1};
+ alt=false;render();
+}
+function act(k){
+ if(k==='V'){
+    if(near(b,s)<0)return reject('在镜旁才能试转');
+    alt=!alt;notice=null;render();return;
+ }
+ if(coach&&k!==lesson[s.t])return reject('教学中，跟随金色提示');
+ const probe=step(b,s,k);
+ if(!probe.ok)return reject(probe.why);
+ saved.push(s);alt=false;s=probe.s;notice=probe;render();
+ if(s.done){
+  let pass=s.done===1;
+  $('outClass').textContent=pass?'VAULT CLEARED':'THE TOWER WAKES';
+  $('outcome').textContent=pass?'双锁已开，逃出礼拜堂':s.p===22&&s.mask===3?'倒在了拱门前':'本次潜入结束';
+  $('result').textContent=(pass?'成功穿过第一层。':'最后一拍 '+probe.text+'。')+'种子 '+b.seed+'，'+s.t+' 拍，剩余 '+s.hp+' 点生命，拾得 '+s.gems+' 枚碎片，共 '+s.score+' 分。';
+  $('copy').textContent=s.log;$('end').showModal();
+ }
+}
+$('floor').addEventListener('click',event=>{
+ const pt=new DOMPoint(event.clientX,event.clientY).matrixTransform($('floor').getScreenCTM().inverse());
+ if(pt.x<0||pt.x>=960||pt.y<0||pt.y>=704)return;
+ const p=Math.floor(pt.x/64)+Math.floor(pt.y/64)*15;
+ let code=p===s.p?'.':p===twin(s.p)?'X':dist(p,s.p)===1?({'-15':'N','15':'S','1':'E','-1':'W'})[p-s.p]:null;
+ if(coach&&lesson[s.t]==='F'&&(p===s.p||b.mirrors.includes(p)&&dist(p,s.p)<=1))code='F';
+ if(code)act(code);else reject('请点身旁一格或倒影');
+});
+document.querySelectorAll('[data-k]').forEach(el=>el.addEventListener('click',()=>act(el.dataset.k)));
+$('choose').onchange=()=>{start(Number($('choose').value));$('choose').blur()};
+$('assist').onclick=()=>{if(coach){coach=false;alt=false;notice=null;render()}else start(0,true)};
+$('restart').onclick=()=>start(index,coach);
+$('undo').onclick=undo;
+$('help').onclick=()=>$('rules').showModal();
+$('back').onclick=()=>$('rules').close();
+$('end').addEventListener('cancel',e=>e.preventDefault());
+$('again').onclick=()=>{$('end').close();start(index,coach)};
+$('rewind').onclick=()=>{$('end').close();undo()};
+$('next').onclick=()=>{$('end').close();start((index+1)%maps.length,false)};
+window.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey||e.target.tagName==='SELECT'||$('rules').open||$('end').open)return;
+ const k=({ArrowUp:'N',ArrowLeft:'W',ArrowRight:'E',ArrowDown:'S',KeyW:'N',KeyA:'W',KeyD:'E',KeyS:'S',KeyX:'X',KeyF:'F',Space:'.',Period:'.',KeyV:'V',KeyR:'r',KeyZ:'z',KeyH:'h'})[e.code];
+ if(!k)return;e.preventDefault();if(e.repeat)return;
+ if(k==='r')start(index,coach);else if(k==='z')undo();else if(k==='h')$('rules').showModal();else act(k);
+});
+start(0);
+</script></body></html>
