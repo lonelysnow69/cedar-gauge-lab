@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="490" viewBox="0 0 840 490" role="img" aria-labelledby="a d">
+<title id="a">Vervain 06-2 geometry and control timing</title>
+<desc id="d">Moving stem, pollen circle and platforms for the moonwell. Keep right, jump and trim constant while testing 63 different release offsets.</desc>
+<rect width="840" height="490" fill="#10282f" rx="15"/>
+<g fill="#f8f0ce" font-family="monospace">
+<text x="44" y="43" fill="#ffc951" font-size="23" font-weight="bold">VERVAIN   /   06-2   MOONWELL</text>
+<text x="44" y="72" font-size="14">Foot coordinates in pixels     positive y points up     view is cropped</text>
+<path d="M80 312h680" stroke="#8eafa0" stroke-dasharray="8 6"/>
+<path d="M336 123h88" stroke="#78e3d1" stroke-width="4"/>
+<circle cx="380" cy="123" r="8" fill="#ffc951"/>
+<text x="447" y="128">tip (296 +/-22,189)</text>
+<ellipse cx="374" cy="193" rx="32" ry="16" stroke="#ffc951" fill="none" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="424" y="199" fill="#ffc951">seed (293,119) r16</text>
+<path d="M158 253h80 M542 270h80" stroke="#78e3d1" stroke-width="8"/>
+<text x="120" y="239">start 205,59</text>
+<text x="522" y="254">goal 397,42</text>
+<text x="142" y="284">x 185 to 225</text>
+<text x="520" y="298">x 377 to 417</text>
+<text x="44" y="341" fill="#8eafa0" font-size="13">Horizontal scale 2 units per px    Vertical scale 1 unit per px</text>
+<rect x="40" y="363" width="760" height="99" rx="8" fill="#294749"/>
+<text x="63" y="390" fill="#78e3d1">CONTROL   wait 13    run 0    hook 28    release 57    coast 6</text>
+<text x="63" y="417">D  [0,63)       JUMP  [0,23)       E  [28,d)       W  off</text>
+<text x="63" y="444" fill="#ffc951">TEST      d = 10 ... 72           local tick = t - 14</text>
+</g></svg>
