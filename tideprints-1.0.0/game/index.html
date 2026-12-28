@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b343d">
+<title>潮印社 · 套版二十帖</title>
+<link rel="stylesheet" href="shop.css">
+</head>
+<body>
+<header>
+ <div class="imprint">
+  <svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true">
+   <rect x="1" y="1" width="52" height="52" rx="5" fill="#bb3922"/>
+   <rect x="4" y="4" width="46" height="46" rx="3" fill="none" stroke="#ffedc8"/>
+   <path d="M13 22Q27 0 41 22ZM9 29Q17 24 26 29Q35 34 45 29M9 36Q17 31 26 36Q35 41 45 36M15 43Q21 40 27 43Q34 46 39 43" fill="#ffedc8" stroke="#ffedc8" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>
+  <div><h1>潮印社</h1><small>TIDE PRINTS &nbsp; / &nbsp; 套版二十帖</small></div>
+ </div>
+ <div class="sea" aria-hidden="true"></div>
+ <div class="rack">
+  <span id="album"></span>
+  <button id="catalogue" aria-haspopup="dialog">选版</button>
+  <button id="help" aria-haspopup="dialog">手册</button>
+ </div>
+</header>
+<main>
+ <div class="title">
+  <h2><span id="number"></span><span id="name"></span></h2>
+  <span id="chapter"></span>
+  <div class="counter"><span>用步 <b id="steps">0</b></span><span>最少 <b id="minimum"></b></span><span>最佳 <b id="best">—</b></span></div>
+ </div>
+ <section class="floor" aria-label="工作台">
+  <div class="press">
+   <canvas width="990" height="990" id="press" aria-describedby="readable" aria-label="套版操作区，可点铜钮或使用下方等价数字键">使用编号按钮转动图版</canvas>
+   <div class="sr" id="readable"></div>
+   <div class="keys" id="knobs" role="group" aria-label="按编号转动"></div>
+  </div>
+  <div class="bench">
+   <div class="ticket">
+    <div class="tickethead"><strong>样 纸</strong><span>REFERENCE</span></div>
+    <canvas width="660" height="660" id="sample" aria-label="目标版面"></canvas>
+    <div class="ticketfoot"><span id="mis"></span><span id="seal">校 版</span></div>
+   </div>
+   <div class="tools">
+    <div class="films" role="group" aria-label="查看墨版">
+     <button id="all" aria-pressed="true">全色</button>
+     <button id="red" aria-pressed="false">朱日 ↻</button>
+     <button id="blue" aria-pressed="false">靛浪 ↺</button>
+    </div>
+    <div class="callout">
+     <div class="cap"><strong id="caption">转动铜钮</strong><span id="hook">PRESS</span></div>
+     <p id="hint" role="status" aria-live="polite"></p>
+    </div>
+    <div class="toolsrow">
+     <button id="undo" title="Z">撤回</button>
+     <button id="reset" title="R">重置</button>
+     <button id="guide" title="H">提 示</button>
+     <button id="next" hidden>下一版</button>
+    </div>
+   </div>
+  </div>
+ </section>
+ <footer>
+  <span id="record">编号转轮 · Z 撤回 · H 提示</span>
+  <span id="storage">最佳步数保存在本机</span>
+ </footer>
+</main>
+<dialog id="cases" aria-labelledby="cases-title">
+ <div class="dialogtitle"><h2 id="cases-title">二十帖</h2><form method="dialog"><button aria-label="关闭选版">关闭</button></form></div>
+ <p>任选一版开始。换版清除当前走法，保留最佳步数。</p>
+ <div id="shelves"></div>
+ <small>朱印代表最少步数完成，靛印代表已印成。</small>
+</dialog>
+<dialog id="manual" aria-labelledby="manual-title">
+ <div class="dialogtitle"><h2 id="manual-title">印工手册</h2><form method="dialog"><button aria-label="关闭手册">合上</button></form></div>
+ <p>让大版和样纸的图形逐格相同。用步可以超过最少步数。靛印代表完成，朱印代表用最少步数完成。</p>
+ <div id="legend"><div><canvas id="sun" width="130" height="130"></canvas>朱日</div><div><canvas id="wave" width="130" height="130"></canvas>靛浪</div><div><canvas id="both" width="130" height="130"></canvas>两层叠印</div></div>
+ <p>点一个铜钮，周围四格的朱日顺时针转四分之一圈，靛浪同时逆时针转。第一次试试第一版的 1 号轮，左侧的叠色会拆开。</p>
+ <p>钮上方有朱线，带动朱日。下方有靛线，带动靛浪。数字两侧各有一颗圆点的铜钮成对出现，两个同号轮一起工作，合算一步。</p>
+ <p>按「朱日」或「靛浪」可只看一层墨。即使只看一层，两色轮也会同时转。用「全色」检查叠印。错位数始终按两层计算。</p>
+ <p>布局无变化的空转不会计步。重置可以随时回到原图。提示只指一步，绕远时也能用撤回退到已经求解的盘面。</p>
+ <p>键盘用数字选轮。Z 撤回，R 重置，H 提示，胜利后 N 翻到下一版。按 Esc 合上当前窗口。</p>
+</dialog>
+<script src="press.js"></script>
+<script src="book.js"></script>
+<script src="session.js"></script>
+<script src="cuts.js"></script>
+<script src="shop.js"></script>
+</body></html>

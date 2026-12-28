@@ -1,0 +1,56 @@
+$ node qa/check.cjs
+TIDEPRINTS v24.24.0 PASS plates=20 unique=20 steps=175 visited=320684 checks=12172
+DOTS 2380 TRANSITIONS 839 EMPTY 39 UNDO 175 ART 294 MARKS 20
+10 all-first-moves 7 -> 8 | 20 before #5 red=0 blue=2 solved=false -> solved=true
+
+$ python -B qa/measure.py
+PLATE 01 minimum= 1 routes=1 states=3
+PLATE 02 minimum= 2 routes=1 states=6
+PLATE 03 minimum= 3 routes=1 states=17
+PLATE 04 minimum= 4 routes=1 states=40
+PLATE 05 minimum= 5 routes=1 states=104
+PLATE 06 minimum= 5 routes=1 states=83
+PLATE 07 minimum= 6 routes=1 states=99
+PLATE 08 minimum= 7 routes=1 states=331
+PLATE 09 minimum= 8 routes=1 states=311
+PLATE 10 minimum= 9 routes=1 states=1106
+PLATE 11 minimum= 9 routes=1 states=1339
+PLATE 12 minimum=10 routes=1 states=1492
+PLATE 13 minimum=11 routes=1 states=3771
+PLATE 14 minimum=12 routes=1 states=4495
+PLATE 15 minimum=13 routes=1 states=11811
+PLATE 16 minimum=12 routes=1 states=5837
+PLATE 17 minimum=13 routes=1 states=20301
+PLATE 18 minimum=14 routes=1 states=29291
+PLATE 19 minimum=15 routes=1 states=78608
+PLATE 20 minimum=16 routes=1 states=135564
+MEASURE 3.14.5 PASS plates=20 unique=20 steps=175 states=294609
+
+$ node qa/adapter.cjs
+ADAPTER PASS normal=3668 storageOffAndStill=9171 sheets=1,2,20
+
+$ node qa/cuts.cjs
+CUTS PASS typecase=1 plateSamples=4
+
+$ node qa/preview.cjs 10 - check
+PLATE 10 turns=0 changesLeft=7 red=4 blue=4 complete=false
+B..R/.BXR/BR.X target=..RR/.RX./BXBB
+guide {"type":"turn","n":5,"left":9}
+
+$ node qa/preview.cjs 10 5 check
+PLATE 10 turns=1 changesLeft=8 red=6 blue=6 complete=false
+B..R/.B.X/BRXR target=..RR/.RX./BXBB
+guide {"type":"turn","n":2,"left":8}
+
+$ node qa/preview.cjs 20 141314314241323 check
+PLATE 20 turns=15 changesLeft=2 red=0 blue=2 complete=false
+.RR./RXXX/.B../BXBB target=.RR./RXXR/.BB./BXBB
+guide {"type":"turn","n":5,"left":1}
+
+$ node qa/preview.cjs 20 1413143142413235 check
+PLATE 20 turns=16 changesLeft=0 red=0 blue=0 complete=true
+.RR./RXXR/.BB./BXBB target=.RR./RXXR/.BB./BXBB
+guide {"type":"done"}
+
+$ python -B qa/browser.py
+BROWSER HeadlessChrome/159.0.0.0 PASS plates=20 turns=175 keys=59 buttons=58 canvas=58 inkFrames=175 layouts=9 checks=876 saved=20/20

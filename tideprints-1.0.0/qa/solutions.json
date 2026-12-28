@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "path": "1",
+    "minimum": 1,
+    "routes": 1
+  },
+  {
+    "id": 2,
+    "path": "12",
+    "minimum": 2,
+    "routes": 1
+  },
+  {
+    "id": 3,
+    "path": "132",
+    "minimum": 3,
+    "routes": 1
+  },
+  {
+    "id": 4,
+    "path": "4132",
+    "minimum": 4,
+    "routes": 1
+  },
+  {
+    "id": 5,
+    "path": "43214",
+    "minimum": 5,
+    "routes": 1
+  },
+  {
+    "id": 6,
+    "path": "42314",
+    "minimum": 5,
+    "routes": 1
+  },
+  {
+    "id": 7,
+    "path": "141234",
+    "minimum": 6,
+    "routes": 1
+  },
+  {
+    "id": 8,
+    "path": "1532234",
+    "minimum": 7,
+    "routes": 1
+  },
+  {
+    "id": 9,
+    "path": "34114325",
+    "minimum": 8,
+    "routes": 1
+  },
+  {
+    "id": 10,
+    "path": "522531132",
+    "minimum": 9,
+    "routes": 1
+  },
+  {
+    "id": 11,
+    "path": "355343231",
+    "minimum": 9,
+    "routes": 1
+  },
+  {
+    "id": 12,
+    "path": "2353435322",
+    "minimum": 10,
+    "routes": 1
+  },
+  {
+    "id": 13,
+    "path": "34353531132",
+    "minimum": 11,
+    "routes": 1
+  },
+  {
+    "id": 14,
+    "path": "343231343435",
+    "minimum": 12,
+    "routes": 1
+  },
+  {
+    "id": 15,
+    "path": "4311313223534",
+    "minimum": 13,
+    "routes": 1
+  },
+  {
+    "id": 16,
+    "path": "443233431325",
+    "minimum": 12,
+    "routes": 1
+  },
+  {
+    "id": 17,
+    "path": "4431323113151",
+    "minimum": 13,
+    "routes": 1
+  },
+  {
+    "id": 18,
+    "path": "13143132253134",
+    "minimum": 14,
+    "routes": 1
+  },
+  {
+    "id": 19,
+    "path": "151323322341531",
+    "minimum": 15,
+    "routes": 1
+  },
+  {
+    "id": 20,
+    "path": "1413143142413235",
+    "minimum": 16,
+    "routes": 1
+  }
+]

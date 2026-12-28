@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>潮印社 · 起始素材板</title>
+<style>
+ body{margin:2rem auto;padding:0 1rem;max-width:800px;background:#f6ebcf;color:#112f35;font:17px/1.7 system-ui,sans-serif}
+ img,canvas{max-width:100%;height:auto;display:block;margin:1rem auto}
+ canvas{border:1px solid #112f35}
+</style>
+</head>
+<body>
+<h1>潮印社 · 装版起点</h1>
+<p>空格、朱日、靛浪、双色叠印。朱顺时针，靛逆时针。按下角钮带动四格。下面只画第一版的空底框。</p>
+<img src="typecase.svg" alt="空、朱、靛、叠四枚样章">
+<canvas width="450" height="450" id="blank"></canvas>
+<p>根据 TASK.md 和同目录 plates.json 制作可操作的图版。此处未实现转动、答案、搜索或计步。</p>
+<script>
+const g=document.getElementById('blank').getContext('2d')
+g.fillStyle='#fcf4dd';g.strokeStyle='#ac966d'
+for(let i=0;i<9;i++){
+ const x=i%3*150+4,y=Math.floor(i/3)*150+4
+ g.fillRect(x,y,142,142);g.strokeRect(x,y,142,142)
+}
+g.fillStyle='#112f35';g.beginPath();g.arc(150,150,23,0,Math.PI*2);g.fill()
+</script>
+</body></html>
